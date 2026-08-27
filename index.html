@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAFE YOUNG | 청년 교통안전교육 × KoROAD × 청년재단</title>
+<style>
+:root {
+  --kyf-blue:   #2B7CC1;
+  --kyf-sky:    #5BA4D8;
+  --kyf-green:  #3AAA7A;
+  --kyf-lime:   #6DC96D;
+  --koroad-red: #E03030;
+  --dark:       #1A2535;
+  --gray-1:     #F4F7FA;
+  --gray-2:     #E8EDF4;
+  --gray-3:     #B8C4D4;
+  --white:      #FFFFFF;
+  --gold:       #F5A623;
+  --orange:     #E07020;
+  --purple:     #6B3FA0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  background: var(--gray-1);
+  color: var(--dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── 화면 전환 ── */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ════════════════════════
+   SCREEN 0: 랜딩
+════════════════════════ */
+#sc-landing {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #0A1A3A 0%, #1A3A6A 40%, #2B7CC1 80%, #3AAA7A 100%);
+  position: relative;
+  overflow: hidden;
+}
+#sc-landing::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.landing-inner {
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 2rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.badge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+.badge {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 99px;
+  letter-spacing: 0.05em;
+}
+.badge.green { background: rgba(58,170,122,0.3); border-color: #6DC96D; color: #B0FFD0; }
+
+.landing-title {
+  font-size: 3.4rem;
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.landing-sub {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+.landing-tagline {
+  font-size: 1.1rem;
+  color: #B0FFD0;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+/* 인트로 영상 */
+.intro-video-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #000;
+  margin-bottom: 1.5rem;
+  border: 2px solid rgba(255,255,255,0.15);
+}
+.intro-video-wrap iframe { width: 100%; height: 100%; border: none; }
+
+.question-box {
+  background: rgba(255,255,255,0.1);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.question-box p {
+  font-size: 1rem;
+  color: var(--white);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.question-box span { color: #B0FFD0; }
+
+.start-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 1rem;
+  background: var(--white);
+  color: var(--kyf-blue);
+  border: none;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.start-btn:hover { background: #E8F4FF; transform: translateY(-2px); }
+
+.partner-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+.partner-row span { color: rgba(255,255,255,0.5); font-size: 0.75rem; }
+.partner-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.8);
+}
+
+/* ════════════════════════
+   SCREEN 1: 개인정보
+════════════════════════ */
+#sc-info {
+  min-height: 100vh;
+  background: var(--white);
+}
+.info-header {
+  background: linear-gradient(135deg, var(--kyf-blue), var(--kyf-green));
+  padding: 1.5rem 1.5rem 1.2rem;
+  color: var(--white);
+}
+.info-header h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 0.2rem; }
+.info-header p { font-size: 0.8rem; opacity: 0.8; }
+
+.info-body { max-width: 480px; margin: 0 auto; padding: 1.5rem; }
+
+.info-section {
+  margin-bottom: 1.5rem;
+}
+.info-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--kyf-blue);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.6rem;
+}
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.chip {
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid var(--gray-3);
+  border-radius: 99px;
+  background: var(--gray-1);
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--dark);
+}
+.chip:hover { border-color: var(--kyf-blue); background: #EEF6FF; }
+.chip.selected { background: var(--kyf-blue); border-color: var(--kyf-blue); color: var(--white); font-weight: 700; }
+
+.region-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+}
+.region-btn {
+  padding: 0.45rem 0.3rem;
+  border: 1.5px solid var(--gray-3);
+  border-radius: 8px;
+  background: var(--gray-1);
+  font-size: 0.78rem;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+  color: var(--dark);
+}
+.region-btn:hover { border-color: var(--kyf-blue); background: #EEF6FF; }
+.region-btn.selected { background: var(--kyf-blue); border-color: var(--kyf-blue); color: var(--white); font-weight: 700; }
+
+.btn-primary {
+  width: 100%;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, var(--kyf-blue), var(--kyf-green));
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 1rem;
+  transition: all 0.2s;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* ════════════════════════
+   SCREEN 2: 관심분야 선택
+════════════════════════ */
+#sc-topics {
+  min-height: 100vh;
+  background: var(--gray-1);
+}
+.topics-header {
+  background: linear-gradient(135deg, #1A2535, var(--kyf-blue));
+  padding: 1.5rem;
+  color: var(--white);
+}
+.topics-header h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.3rem; }
+.topics-header p { font-size: 0.8rem; opacity: 0.75; }
+
+.topics-body { max-width: 480px; margin: 0 auto; padding: 1.2rem 1rem; }
+
+.topic-card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 0.8rem;
+  cursor: pointer;
+  transition: all 0.18s;
+  border: 2px solid transparent;
+  box-shadow: 0 2px 8px rgba(27,42,74,0.07);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.topic-card:hover { border-color: var(--kyf-blue); transform: translateX(3px); }
+.topic-card.selected { border-color: var(--kyf-blue); background: #EEF6FF; }
+
+.tc-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+.tc-hook {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.2rem;
+}
+.tc-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--dark);
+}
+.tc-arrow {
+  margin-left: auto;
+  color: var(--gray-3);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* ════════════════════════
+   SCREEN 3: 학습 페이지
+════════════════════════ */
+#sc-learn {
+  min-height: 100vh;
+  background: var(--gray-1);
+}
+.learn-header {
+  padding: 1.2rem 1.2rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-2);
+}
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--dark);
+  padding: 0.2rem;
+}
+.learn-header-title { font-size: 0.95rem; font-weight: 800; color: var(--dark); }
+.learn-header-sub { font-size: 0.72rem; color: var(--gray-3); }
+
+.learn-body { max-width: 480px; margin: 0 auto; padding: 1rem; }
+
+/* 비디오 */
+.video-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #000;
+  margin-bottom: 1rem;
+}
+.video-wrap iframe { width: 100%; height: 100%; border: none; }
+.video-placeholder {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  height: 100%; color: #666; gap: 0.5rem;
+  font-size: 0.9rem; text-align: center; padding: 1rem;
+}
+
+/* 텍스트 학습 카드 */
+.learn-card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(27,42,74,0.07);
+}
+.lc-header {
+  padding: 0.85rem 1rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.lc-icon { font-size: 1.2rem; }
+.lc-title { font-size: 0.9rem; font-weight: 800; color: var(--white); }
+.lc-body { padding: 1rem; }
+.lc-key {
+  background: var(--gray-1);
+  border-radius: 8px;
+  padding: 0.8rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--dark);
+}
+.lc-law {
+  background: #EEF4FF;
+  border-left: 3px solid var(--kyf-blue);
+  border-radius: 0 7px 7px 0;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.78rem;
+  color: #1A3A6A;
+  line-height: 1.5;
+  margin-bottom: 0.8rem;
+}
+.lc-law-label { font-size: 0.65rem; font-weight: 700; color: var(--kyf-blue); margin-bottom: 0.25rem; letter-spacing: 0.06em; }
+.lc-case {
+  background: #FFF3E0;
+  border-radius: 8px;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.78rem;
+  color: #7C3A08;
+  line-height: 1.5;
+}
+.lc-case-label { font-size: 0.65rem; font-weight: 700; color: var(--orange); margin-bottom: 0.25rem; letter-spacing: 0.06em; }
+.bullet-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.5rem; }
+.bullet-list li { display: flex; gap: 0.5rem; font-size: 0.84rem; line-height: 1.5; }
+.bullet-list li::before { content: '▸'; color: var(--kyf-blue); font-size: 0.7rem; flex-shrink: 0; margin-top: 0.15rem; }
+
+.next-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, var(--kyf-blue), var(--kyf-green));
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 0.5rem;
+}
+
+/* ════════════════════════
+   SCREEN 4: KoROAD 채용 홍보
+════════════════════════ */
+#sc-recruit {
+  min-height: 100vh;
+  background: var(--gray-1);
+}
+.recruit-header {
+  background: linear-gradient(135deg, var(--koroad-red), #8B1A1A);
+  padding: 1.5rem;
+  color: var(--white);
+  text-align: center;
+}
+.recruit-header h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 0.3rem; }
+.recruit-header p { font-size: 0.8rem; opacity: 0.8; }
+
+.recruit-body { max-width: 480px; margin: 0 auto; padding: 1.2rem 1rem; }
+
+.recruit-video-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #000;
+  margin-bottom: 1.2rem;
+}
+.recruit-video-wrap iframe { width: 100%; height: 100%; border: none; }
+
+.recruit-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(27,42,74,0.07);
+}
+.recruit-card h3 { font-size: 1rem; font-weight: 800; color: var(--koroad-red); margin-bottom: 0.7rem; }
+.recruit-card p { font-size: 0.87rem; line-height: 1.65; color: var(--dark); margin-bottom: 0.4rem; }
+.recruit-card strong { color: var(--kyf-blue); }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+.tag {
+  padding: 0.3rem 0.7rem;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #EEF6FF;
+  color: var(--kyf-blue);
+  border: 1px solid #C0D8F5;
+}
+
+.done-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, var(--koroad-red), #C01818);
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* 프로그레스 바 */
+.progress-bar {
+  height: 3px;
+  background: var(--gray-2);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--kyf-blue), var(--kyf-green));
+  transition: width 0.4s;
+}
+
+@media (max-width: 480px) {
+  .landing-title { font-size: 2.6rem; }
+  .region-grid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ════ SCREEN 0: 랜딩 ════ -->
+<div class="screen active" id="sc-landing">
+  <div class="landing-inner">
+    <div class="badge-row">
+      <div class="badge">KoROAD × 청년재단</div>
+      <div class="badge green">2026 청년안전프로젝트</div>
+    </div>
+
+    <div class="landing-title">SAFE<br>YOUNG</div>
+    <div class="landing-sub">청년을 위한 교통안전 드라이빙 스쿨</div>
+    <div class="landing-tagline">첫 핸들, 첫 라이딩 — 시작부터 안전하게 🏍️</div>
+
+    <!-- 인트로 영상 -->
+    <div class="intro-video-wrap">
+      <iframe src="https://www.youtube.com/embed/N86F3Ih_gOM"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+
+    <div class="question-box">
+      <p>청년 여러분,<br><span>당신은 정말 안전한 운전자입니까?</span><br>
+      2025년 기준 20~39세 청년이 낸 교통사고 <strong style="color:#FFD080;">45,294건</strong></p>
+    </div>
+
+    <button class="start-btn" onclick="goInfo()">
+      지금 교육 시작하기 →
+    </button>
+
+    <div class="partner-row">
+      <span class="partner-name">🚦 한국도로교통공단</span>
+      <span>×</span>
+      <span class="partner-name">🌟 한국청년재단</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SCREEN 1: 개인정보 ════ -->
+<div class="screen" id="sc-info">
+  <div class="progress-bar"><div class="progress-fill" style="width:25%"></div></div>
+  <div class="info-header">
+    <h2>📋 간단한 정보를 알려주세요</h2>
+    <p>개인정보는 수집되지 않으며, 교육 통계 목적으로만 활용됩니다.</p>
+  </div>
+  <div class="info-body">
+
+    <div class="info-section">
+      <div class="info-label">연령대</div>
+      <div class="chip-grid" id="age-grid">
+        <button class="chip" onclick="selChip(this,'age','20-25세')">20~25세</button>
+        <button class="chip" onclick="selChip(this,'age','26-30세')">26~30세</button>
+        <button class="chip" onclick="selChip(this,'age','31-35세')">31~35세</button>
+        <button class="chip" onclick="selChip(this,'age','36-40세')">36~40세</button>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-label">성별</div>
+      <div class="chip-grid" id="gender-grid">
+        <button class="chip" onclick="selChip(this,'gender','남')">남</button>
+        <button class="chip" onclick="selChip(this,'gender','여')">여</button>
+        <button class="chip" onclick="selChip(this,'gender','기타')">기타</button>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-label">거주 지역</div>
+      <div class="region-grid" id="region-grid">
+        <button class="region-btn" onclick="selRegion(this,'서울')">서울</button>
+        <button class="region-btn" onclick="selRegion(this,'경기')">경기</button>
+        <button class="region-btn" onclick="selRegion(this,'인천')">인천</button>
+        <button class="region-btn" onclick="selRegion(this,'부산')">부산</button>
+        <button class="region-btn" onclick="selRegion(this,'대구')">대구</button>
+        <button class="region-btn" onclick="selRegion(this,'대전')">대전</button>
+        <button class="region-btn" onclick="selRegion(this,'광주')">광주</button>
+        <button class="region-btn" onclick="selRegion(this,'울산')">울산</button>
+        <button class="region-btn" onclick="selRegion(this,'세종')">세종</button>
+        <button class="region-btn" onclick="selRegion(this,'강원')">강원</button>
+        <button class="region-btn" onclick="selRegion(this,'충북')">충북</button>
+        <button class="region-btn" onclick="selRegion(this,'충남')">충남</button>
+        <button class="region-btn" onclick="selRegion(this,'전북')">전북</button>
+        <button class="region-btn" onclick="selRegion(this,'전남')">전남</button>
+        <button class="region-btn" onclick="selRegion(this,'경북')">경북</button>
+        <button class="region-btn" onclick="selRegion(this,'경남')">경남</button>
+        <button class="region-btn" onclick="selRegion(this,'제주')">제주</button>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-label">직업</div>
+      <div class="chip-grid" id="job-grid">
+        <button class="chip" onclick="selChip(this,'job','준비중')">준비중</button>
+        <button class="chip" onclick="selChip(this,'job','학생')">학생</button>
+        <button class="chip" onclick="selChip(this,'job','직장인')">직장인</button>
+        <button class="chip" onclick="selChip(this,'job','자영업')">자영업</button>
+        <button class="chip" onclick="selChip(this,'job','프리랜서')">프리랜서</button>
+        <button class="chip" onclick="selChip(this,'job','기타')">기타</button>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="goTopics()">관심 주제 선택하기 →</button>
+  </div>
+</div>
+
+<!-- ════ SCREEN 2: 관심분야 선택 ════ -->
+<div class="screen" id="sc-topics">
+  <div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
+  <div class="topics-header">
+    <h2>🎯 어떤 내용이 궁금하신가요?</h2>
+    <p>관심 있는 주제를 골라 집중 학습할 수 있습니다</p>
+  </div>
+  <div class="topics-body">
+
+    <div class="topic-card" onclick="startLearn(1)">
+      <div class="tc-icon" style="background:#EEF4FF;">🚦</div>
+      <div>
+        <div class="tc-hook" style="color:var(--kyf-blue);">MODULE 01 · 신호 및 중앙선</div>
+        <div class="tc-title">"다른 사람들처럼만 하면 되지,<br>큰거 아니야?"</div>
+      </div>
+      <div class="tc-arrow">›</div>
+    </div>
+
+    <div class="topic-card" onclick="startLearn(2)">
+      <div class="tc-icon" style="background:#FFF3E0;">💨</div>
+      <div>
+        <div class="tc-hook" style="color:var(--orange);">MODULE 02 · 속도</div>
+        <div class="tc-title">"달릴 땐 달려줘야 하지<br>않나?"</div>
+      </div>
+      <div class="tc-arrow">›</div>
+    </div>
+
+    <div class="topic-card" onclick="startLearn(3)">
+      <div class="tc-icon" style="background:#FEF2F2;">🍺</div>
+      <div>
+        <div class="tc-hook" style="color:var(--koroad-red);">MODULE 03 · 음주운전</div>
+        <div class="tc-title">"이것도 음주운전이라고?"</div>
+      </div>
+      <div class="tc-arrow">›</div>
+    </div>
+
+    <div class="topic-card" onclick="startLearn(4)">
+      <div class="tc-icon" style="background:#F3EFF8;">🚗</div>
+      <div>
+        <div class="tc-hook" style="color:var(--purple);">MODULE 04 · 차량관리</div>
+        <div class="tc-title">"요즘 차 잘 나와서 그냥<br>대충 하면 될텐데"</div>
+      </div>
+      <div class="tc-arrow">›</div>
+    </div>
+
+    <div class="topic-card" onclick="startLearn(5)">
+      <div class="tc-icon" style="background:#E8F4EF;">⚖️</div>
+      <div>
+        <div class="tc-hook" style="color:var(--kyf-green);">MODULE 05 · 교통사고처리특례법</div>
+        <div class="tc-title">"내가 빨간줄이 가게<br>된다고?"</div>
+      </div>
+      <div class="tc-arrow">›</div>
+    </div>
+
+    <div class="topic-card" onclick="startLearn(6)">
+      <div class="tc-icon" style="background:#1A2535;">🔴</div>
+      <div>
+        <div class="tc-hook" style="color:#F5A623;">MODULE 06 · 특정범죄가중처벌법</div>
+        <div class="tc-title">"교통사고일 뿐이었는데...<br>내가 특가법 가해자라니"</div>
+      </div>
+      <div class="tc-arrow" style="color:#999;">›</div>
+    </div>
+
+    <button class="btn-primary" onclick="goRecruit()" style="margin-top:0.5rem;background:linear-gradient(135deg,#1A2535,#2B7CC1);">
+      🎬 KoROAD 채용 영상 보기
+    </button>
+  </div>
+</div>
+
+<!-- ════ SCREEN 3: 학습 ════ -->
+<div class="screen" id="sc-learn">
+  <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+  <div class="learn-header">
+    <button class="back-btn" onclick="goBack()">←</button>
+    <div>
+      <div class="learn-header-title" id="learn-title"></div>
+      <div class="learn-header-sub" id="learn-sub"></div>
+    </div>
+  </div>
+  <div class="learn-body" id="learn-body"></div>
+</div>
+
+<!-- ════ SCREEN 4: KoROAD 채용 홍보 ════ -->
+<div class="screen" id="sc-recruit">
+  <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+  <div class="recruit-header">
+    <h2>🎓 KoROAD와 함께 일하고 싶다면?</h2>
+    <p>미미미누와 함께 한국도로교통공단을 만나보세요!</p>
+  </div>
+  <div class="recruit-body">
+
+    <div class="recruit-video-wrap">
+      <iframe src="https://www.youtube.com/embed/O0CQLwvbHE8"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+
+    <div class="recruit-card">
+      <h3>🚦 한국도로교통공단(KoROAD)이란?</h3>
+      <p><strong>도로교통법</strong>에 근거하여 설립된 공공기관으로, 교통안전교육·면허시험·교통사고 분석·국제협력 등 대한민국 교통안전을 책임지는 기관입니다.</p>
+      <p>청년 여러분이 방금 배운 이 교육 콘텐츠도 <strong>KoROAD 교육본부</strong>가 만들었습니다.</p>
+      <div class="tag-row">
+        <span class="tag">공공기관</span>
+        <span class="tag">교통안전</span>
+        <span class="tag">교육</span>
+        <span class="tag">면허시험</span>
+        <span class="tag">TAAS 통계</span>
+        <span class="tag">국제협력</span>
+      </div>
+    </div>
+
+    <div class="recruit-card">
+      <h3>📌 채용 정보</h3>
+      <p>▸ 매년 <strong>신입·경력 공개채용</strong> 실시</p>
+      <p>▸ 전공 무관 지원 가능 (교육학·법학·공학·행정학 등)</p>
+      <p>▸ 공식 채용 홈페이지: <strong>www.koroad.or.kr</strong></p>
+      <p>▸ 청년인턴·실습 프로그램도 수시 운영</p>
+    </div>
+
+    <button class="done-btn" onclick="showDone()">교육 완료 ✓</button>
+  </div>
+</div>
+
+<!-- ════ SCREEN 5: 완료 ════ -->
+<div class="screen" id="sc-done">
+  <div style="min-height:100vh;background:linear-gradient(160deg,#0A1A3A,#2B7CC1,#3AAA7A);display:flex;align-items:center;justify-content:center;padding:2rem;">
+    <div style="text-align:center;max-width:360px;">
+      <div style="font-size:4rem;margin-bottom:1rem;">🏆</div>
+      <div style="font-size:2rem;font-weight:900;color:white;margin-bottom:0.5rem;">SAFE YOUNG</div>
+      <div style="font-size:1rem;color:rgba(255,255,255,0.8);margin-bottom:2rem;">교육을 완료했습니다!</div>
+      <div style="background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.25);border-radius:14px;padding:1.2rem;color:white;font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem;">
+        <div style="color:#B0FFD0;font-weight:700;margin-bottom:0.5rem;">안전한 도로는 여러분이 만듭니다 🛣️</div>
+        오늘 배운 내용을 일상에서 실천해 주세요.<br>
+        한국도로교통공단이 응원합니다.
+      </div>
+      <button onclick="location.reload()" style="width:100%;padding:0.9rem;background:white;color:#2B7CC1;border:none;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;font-family:inherit;">처음으로 돌아가기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── 상태 ──
+let info = { age:'', gender:'', region:'', job:'' };
+let currentLearn = 0;
+
+// ── 학습 콘텐츠 ──
+const MODULES = {
+  1: {
+    title: '"다른 사람들처럼만 하면 되는 거 아니야?"',
+    sub: 'MODULE 01 · 신호 및 중앙선 위반',
+    color: '#2B7CC1',
+    bg: '#EEF4FF',
+    icon: '🚦',
+    videoUrl: 'https://www.youtube.com/embed/qjYT-tcXSLw?si=BexlcCg7jkibEeHf',
+    key: `신호 위반과 중앙선 침범은 <strong>교통사고처리특례법 12대 중과실</strong>에 해당합니다. 종합보험에 가입했어도 <strong>형사처벌을 피할 수 없습니다.</strong> "나 하나쯤은 괜찮겠지"가 가장 위험한 생각입니다.`,
+    law: '도로교통법 제5조 (신호 준수) / 제13조 (중앙선 침범 금지)\n교통사고처리특례법 제3조 제2항 제1호·제2호',
+    points: [
+      '신호 위반으로 인한 사고 — 종합보험 가입과 무관하게 형사입건',
+      '중앙선 침범: 정면충돌 사고의 주요 원인, 사망사고로 이어지는 비율 1위',
+      '우회전 신호등 신설(2023) — 보행자 신호 시 일시정지 의무화',
+      '황색 신호에 가속하는 행동 — 신호위반으로 단속 가능',
+      '20대 운전자 신호위반 단속 비율이 전 연령대 중 높은 편 (경찰청 통계)',
+    ],
+    caseNote: '2025년 한 20대 운전자가 황색 신호에 교차로를 통과하다 직진 차량과 충돌, 동승자 1명이 사망하는 사고가 발생했습니다. "황색은 빨리 가는 신호"라는 착각이 부른 비극입니다.',
+  },
+  2: {
+    title: '"달릴 땐 달려줘야 하지 않나?"',
+    sub: 'MODULE 02 · 속도위반',
+    color: '#E07020',
+    bg: '#FFF3E0',
+    icon: '💨',
+    videoUrl: '',
+    key: `속도는 단순히 빠름의 문제가 아닙니다. <strong>제동거리는 속도의 제곱에 비례</strong>합니다. 60km/h에서 80km/h로 올리면 사망 위험은 <strong>5배</strong> 이상 증가합니다.`,
+    law: '도로교통법 제17조 (최고속도 준수)\n도로교통법 시행규칙 제19조 (악천후 감속 의무)\n교통사고처리특례법 제3조 제2항 제3호 (20km/h 초과 속도위반)',
+    points: [
+      '제한속도 20km/h 초과 → 12대 중과실 (종합보험 무관, 형사처벌)',
+      '스쿨존 30km/h 초과 → 범칙금 2배, 벌점 2배 가중 적용',
+      '고속도로 과속 100km/h 초과 → 면허정지 수준 벌점',
+      '고속도로 최저속도(50km/h) 미달도 단속 대상',
+      '비·눈·안개 시 최고속도 20~50% 감속 의무',
+    ],
+    caseNote: '배달 라이더 사망사고의 상당수가 과속과 연관됩니다. "이 길은 항상 빠르게 달려도 됐는데"가 아닌, 오늘의 도로 상황을 매번 새로 판단해야 합니다.',
+  },
+  3: {
+    title: '"이것도 음주운전이라고?"',
+    sub: 'MODULE 03 · 음주·약물 운전',
+    color: '#E03030',
+    bg: '#FEF2F2',
+    icon: '🍺',
+    videoUrl: 'https://www.youtube.com/embed/CtriROOJfhk?si=_kZmv39tfMamOreL',
+    key: `혈중알코올농도 <strong>0.03%</strong>부터 처벌 대상입니다. 소주 1~2잔이면 달합니다. "조금 마셨으니까"는 법정에서 통하지 않습니다.`,
+    law: '도로교통법 제44조 (음주운전 금지) — BAC 0.03% 이상 처벌\n도로교통법 제148조의2 (음주운전 가중처벌)\n10년 내 재범: 최대 징역 6년',
+    points: [
+      'BAC 0.03~0.08%: 면허정지 100일 + 벌금 최대 500만원',
+      'BAC 0.08% 이상: 면허취소 + 징역 1~5년 또는 벌금 500~2000만원',
+      '음주측정 거부: 면허취소 + 징역 1년 이상',
+      '수면제·항히스타민제(감기약) 복용 후 운전도 약물운전으로 처벌 가능',
+      '대리운전 비용이 아깝다? → 음주운전 적발 시 합산 비용은 최소 수백만원',
+    ],
+    caseNote: '2025년 기준 20대 음주운전 사망 유발은 전 연령대 중 최다입니다. "한 잔은 괜찮아"의 진실: BAC 0.03%는 소주 약 1.5잔(체중 70kg 기준)으로 도달합니다.',
+  },
+  4: {
+    title: '"요즘 차 잘 나와서 그냥 대충 하면 될텐데"',
+    sub: 'MODULE 04 · 차량 관리',
+    color: '#6B3FA0',
+    bg: '#F3EFF8',
+    icon: '🚗',
+    videoUrl: '',
+    key: `첨단 안전장치가 있어도 <strong>기본 정비를 소홀히 하면 소용없습니다.</strong> 타이어 공기압 하나가 생사를 가릅니다. 차량은 소유가 아닌 관리입니다.`,
+    law: '도로교통법 제48조 (안전운전 의무) — 차량 결함으로 인한 사고도 운전자 과실\n자동차관리법 제37조 (정기검사 의무)',
+    points: [
+      '타이어 마모한계선 이하 → 빗길 제동거리 2배 이상 증가',
+      '브레이크 오일 교환 주기 무시 → 고속 주행 중 제동 실패',
+      '전조등 불량 → 야간 보행자 사망사고의 주요 원인',
+      '블랙박스 SD카드 미관리 → 사고 시 유일한 증거 소멸',
+      '정기검사 미이행 → 과태료 + 보험 불인정 위험',
+    ],
+    caseNote: '타이어 공기압 부족 상태로 고속도로를 주행하다 타이어 파열로 중앙선을 침범, 상대 차량 탑승자가 사망한 사고가 매년 발생하고 있습니다.',
+  },
+  5: {
+    title: '"내가 빨간줄이 가게 된다고?"',
+    sub: 'MODULE 05 · 교통사고처리특례법',
+    color: '#3AAA7A',
+    bg: '#E8F4EF',
+    icon: '⚖️',
+    videoUrl: '',
+    key: `교통사고처리특례법은 <strong>종합보험 가입 시 형사처벌을 면제</strong>해주지만, <strong>12대 중과실</strong>은 예외입니다. 보험이 있어도 감옥에 갑니다.`,
+    law: '교통사고처리특례법 제3조 제2항\n12대 중과실: 신호위반, 중앙선침범, 과속(20km/h 초과), 앞지르기 위반, 철길건널목 위반, 횡단보도 보행자 보호 위반, 무면허, 음주·약물, 보도 침범, 승객추락방지 위반, 어린이보호구역 안전의무 위반, 화물고정 위반',
+    points: [
+      '12대 중과실 + 상해 → 피해자 합의 없이도 형사입건',
+      '종합보험 미가입 + 사고 → 무조건 형사처벌',
+      '사망사고: 종합보험·합의 무관, 무조건 형사처벌',
+      '중상해(불구·난치): 합의 못하면 형사처벌',
+      '뺑소니(도주): 종합보험 있어도 가중처벌 (징역 1년 이상)',
+    ],
+    caseNote: '"종합보험 들었으니 괜찮겠지"라고 생각했던 20대 운전자가 스쿨존에서 어린이를 다치게 한 뒤 형사입건된 사례가 있습니다. 스쿨존은 12대 중과실 적용 구역입니다.',
+  },
+  6: {
+    title: '"교통사고일 뿐이었는데... 내가 특가법 가해자라니"',
+    sub: 'MODULE 06 · 특정범죄가중처벌법',
+    color: '#1A2535',
+    bg: '#F0F2F5',
+    icon: '🔴',
+    videoUrl: '',
+    key: `특정범죄가중처벌법은 <strong>도주(뺑소니), 위험운전, 음주운전 사망</strong>에 대해 일반 교통사고와 <strong>차원이 다른 처벌</strong>을 규정합니다. "그냥 사고"는 없습니다.`,
+    law: '특정범죄가중처벌 등에 관한 법률 제5조의3 (도주차량 운전자 가중처벌)\n제5조의11 (위험운전 치사상 — 음주·약물 운전 중 사망 시 무기 또는 3년 이상 징역)',
+    points: [
+      '음주 + 사망사고: 무기징역 또는 3년 이상 징역 (특가법 제5조의11)',
+      '뺑소니 + 피해자 사망: 무기 또는 5년 이상 징역',
+      '뺑소니 + 피해자 상해: 1년 이상 징역 또는 500만~3000만원 벌금',
+      '위험운전(난폭운전) + 사망: 1년 이상 징역',
+      '유기(사고 후 방치) 후 도주: 일반 뺑소니보다 가중처벌',
+    ],
+    caseNote: '"술 먹고 사람 쳤는데 무서워서 도망쳤다" → 무기징역 구형도 가능합니다. 사고 직후 신고·구호 의무를 이행하면 감경 가능하지만, 도주하는 순간 특가법 적용으로 천양지차의 결과가 됩니다.',
+  },
+};
+
+// ── 화면 전환 함수 ──
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goInfo()    { showScreen('sc-info'); }
+function goBack()    { showScreen('sc-topics'); }
+function goRecruit() { showScreen('sc-recruit'); }
+function showDone()  { showScreen('sc-done'); }
+
+function goTopics() {
+  showScreen('sc-topics');
+}
+
+// ── 선택 함수 ──
+function selChip(btn, key, val) {
+  const parent = btn.closest('.chip-grid') || btn.parentElement;
+  parent.querySelectorAll('.chip').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  info[key] = val;
+}
+function selRegion(btn, val) {
+  document.querySelectorAll('.region-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  info.region = val;
+}
+
+// ── 학습 시작 ──
+function startLearn(num) {
+  currentLearn = num;
+  const m = MODULES[num];
+  if (!m) return;
+
+  document.getElementById('learn-title').textContent = m.title;
+  document.getElementById('learn-sub').textContent = m.sub;
+
+  const pts = m.points.map(p => `<li>${p}</li>`).join('');
+  const videoId = m.videoUrl ? m.videoUrl.match(/embed\/([^?]+)/)?.[1] : null;
+  const videoHtml = videoId
+    ? `<div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/${videoId}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>`
+    : `<div class="video-wrap" style="background:#1A2535;"><div class="video-placeholder"><span style="font-size:2.5rem;">🎬</span><span>영상 준비 중입니다</span></div></div>`;
+
+  const lawHtml = m.law ? `<div class="lc-law"><div class="lc-law-label">⚖️ 법령 근거</div>${m.law.replace(/\n/g,'<br>')}</div>` : '';
+  const caseHtml = m.caseNote ? `<div class="lc-case"><div class="lc-case-label">📌 실제 사례</div>${m.caseNote}</div>` : '';
+
+  document.getElementById('learn-body').innerHTML = `
+    ${videoHtml}
+    <div class="learn-card">
+      <div class="lc-header" style="background:linear-gradient(135deg,${m.color},${m.color}CC);">
+        <div class="lc-icon">${m.icon}</div>
+        <div class="lc-title">${m.sub}</div>
+      </div>
+      <div class="lc-body">
+        <div class="lc-key">${m.key}</div>
+        ${lawHtml}
+        <ul class="bullet-list">${pts}</ul>
+        ${caseHtml}
+      </div>
+    </div>
+    <button class="next-btn" onclick="goRecruit()">다음 — KoROAD 채용 정보 →</button>
+  `;
+
+  showScreen('sc-learn');
+}
+</script>
+</body>
+</html>
