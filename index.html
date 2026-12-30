@@ -2,925 +2,273 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAFE YOUNG | 청년 교통안전교육 × KoROAD × 청년재단</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAFE YOUNG | 청년 교통안전 모바일 교육</title>
+<meta name="theme-color" content="#1B2A4A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
-:root {
-  --kyf-blue:   #2B7CC1;
-  --kyf-sky:    #5BA4D8;
-  --kyf-green:  #3AAA7A;
-  --kyf-lime:   #6DC96D;
-  --koroad-red: #E03030;
-  --dark:       #1A2535;
-  --gray-1:     #F4F7FA;
-  --gray-2:     #E8EDF4;
-  --gray-3:     #B8C4D4;
-  --white:      #FFFFFF;
-  --gold:       #F5A623;
-  --orange:     #E07020;
-  --purple:     #6B3FA0;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-  background: var(--gray-1);
-  color: var(--dark);
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* ── 화면 전환 ── */
-.screen { display: none; }
-.screen.active { display: block; }
-
-/* ════════════════════════
-   SCREEN 0: 랜딩
-════════════════════════ */
-#sc-landing {
-  min-height: 100vh;
-  background: linear-gradient(160deg, #0A1A3A 0%, #1A3A6A 40%, #2B7CC1 80%, #3AAA7A 100%);
-  position: relative;
-  overflow: hidden;
-}
-#sc-landing::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-}
-
-.landing-inner {
-  position: relative;
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem 2rem;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.badge-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
-}
-.badge {
-  background: rgba(255,255,255,0.15);
-  border: 1px solid rgba(255,255,255,0.3);
-  color: var(--white);
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 0.25rem 0.7rem;
-  border-radius: 99px;
-  letter-spacing: 0.05em;
-}
-.badge.green { background: rgba(58,170,122,0.3); border-color: #6DC96D; color: #B0FFD0; }
-
-.landing-title {
-  font-size: 3.4rem;
-  font-weight: 900;
-  color: var(--white);
-  letter-spacing: -0.03em;
-  line-height: 1;
-  margin-bottom: 0.5rem;
-}
-.landing-sub {
-  font-size: 1rem;
-  color: rgba(255,255,255,0.7);
-  margin-bottom: 0.3rem;
-  font-weight: 500;
-}
-.landing-tagline {
-  font-size: 1.1rem;
-  color: #B0FFD0;
-  font-weight: 700;
-  margin-bottom: 2rem;
-}
-
-/* 인트로 영상 */
-.intro-video-wrap {
-  border-radius: 14px;
-  overflow: hidden;
-  aspect-ratio: 16/9;
-  background: #000;
-  margin-bottom: 1.5rem;
-  border: 2px solid rgba(255,255,255,0.15);
-}
-.intro-video-wrap iframe { width: 100%; height: 100%; border: none; }
-
-.question-box {
-  background: rgba(255,255,255,0.1);
-  border: 1.5px solid rgba(255,255,255,0.25);
-  border-radius: 12px;
-  padding: 1rem 1.2rem;
-  margin-bottom: 1.5rem;
-  text-align: center;
-}
-.question-box p {
-  font-size: 1rem;
-  color: var(--white);
-  font-weight: 700;
-  line-height: 1.5;
-}
-.question-box span { color: #B0FFD0; }
-
-.start-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  width: 100%;
-  padding: 1rem;
-  background: var(--white);
-  color: var(--kyf-blue);
-  border: none;
-  border-radius: 12px;
-  font-size: 1.05rem;
-  font-weight: 800;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: inherit;
-}
-.start-btn:hover { background: #E8F4FF; transform: translateY(-2px); }
-
-.partner-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid rgba(255,255,255,0.15);
-}
-.partner-row span { color: rgba(255,255,255,0.5); font-size: 0.75rem; }
-.partner-name {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: rgba(255,255,255,0.8);
-}
-
-/* ════════════════════════
-   SCREEN 1: 개인정보
-════════════════════════ */
-#sc-info {
-  min-height: 100vh;
-  background: var(--white);
-}
-.info-header {
-  background: linear-gradient(135deg, var(--kyf-blue), var(--kyf-green));
-  padding: 1.5rem 1.5rem 1.2rem;
-  color: var(--white);
-}
-.info-header h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 0.2rem; }
-.info-header p { font-size: 0.8rem; opacity: 0.8; }
-
-.info-body { max-width: 480px; margin: 0 auto; padding: 1.5rem; }
-
-.info-section {
-  margin-bottom: 1.5rem;
-}
-.info-label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--kyf-blue);
-  letter-spacing: 0.06em;
-  margin-bottom: 0.6rem;
-}
-.chip-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-.chip {
-  padding: 0.5rem 0.9rem;
-  border: 1.5px solid var(--gray-3);
-  border-radius: 99px;
-  background: var(--gray-1);
-  font-size: 0.85rem;
-  font-family: inherit;
-  cursor: pointer;
-  transition: all 0.15s;
-  color: var(--dark);
-}
-.chip:hover { border-color: var(--kyf-blue); background: #EEF6FF; }
-.chip.selected { background: var(--kyf-blue); border-color: var(--kyf-blue); color: var(--white); font-weight: 700; }
-
-.region-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.4rem;
-}
-.region-btn {
-  padding: 0.45rem 0.3rem;
-  border: 1.5px solid var(--gray-3);
-  border-radius: 8px;
-  background: var(--gray-1);
-  font-size: 0.78rem;
-  font-family: inherit;
-  cursor: pointer;
-  text-align: center;
-  transition: all 0.15s;
-  color: var(--dark);
-}
-.region-btn:hover { border-color: var(--kyf-blue); background: #EEF6FF; }
-.region-btn.selected { background: var(--kyf-blue); border-color: var(--kyf-blue); color: var(--white); font-weight: 700; }
-
-.btn-primary {
-  width: 100%;
-  padding: 0.9rem;
-  background: linear-gradient(135deg, var(--kyf-blue), var(--kyf-green));
-  color: var(--white);
-  border: none;
-  border-radius: 12px;
-  font-size: 1rem;
-  font-weight: 800;
-  cursor: pointer;
-  font-family: inherit;
-  margin-top: 1rem;
-  transition: all 0.2s;
-}
-.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
-
-/* ════════════════════════
-   SCREEN 2: 관심분야 선택
-════════════════════════ */
-#sc-topics {
-  min-height: 100vh;
-  background: var(--gray-1);
-}
-.topics-header {
-  background: linear-gradient(135deg, #1A2535, var(--kyf-blue));
-  padding: 1.5rem;
-  color: var(--white);
-}
-.topics-header h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.3rem; }
-.topics-header p { font-size: 0.8rem; opacity: 0.75; }
-
-.topics-body { max-width: 480px; margin: 0 auto; padding: 1.2rem 1rem; }
-
-.topic-card {
-  background: var(--white);
-  border-radius: 14px;
-  padding: 1.1rem 1.2rem;
-  margin-bottom: 0.8rem;
-  cursor: pointer;
-  transition: all 0.18s;
-  border: 2px solid transparent;
-  box-shadow: 0 2px 8px rgba(27,42,74,0.07);
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-.topic-card:hover { border-color: var(--kyf-blue); transform: translateX(3px); }
-.topic-card.selected { border-color: var(--kyf-blue); background: #EEF6FF; }
-
-.tc-icon {
-  width: 48px; height: 48px;
-  border-radius: 12px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.5rem;
-  flex-shrink: 0;
-}
-.tc-hook {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  margin-bottom: 0.2rem;
-}
-.tc-title {
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: var(--dark);
-}
-.tc-arrow {
-  margin-left: auto;
-  color: var(--gray-3);
-  font-size: 1.1rem;
-  flex-shrink: 0;
-}
-
-/* ════════════════════════
-   SCREEN 3: 학습 페이지
-════════════════════════ */
-#sc-learn {
-  min-height: 100vh;
-  background: var(--gray-1);
-}
-.learn-header {
-  padding: 1.2rem 1.2rem 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  background: var(--white);
-  border-bottom: 1px solid var(--gray-2);
-}
-.back-btn {
-  background: none;
-  border: none;
-  font-size: 1.3rem;
-  cursor: pointer;
-  color: var(--dark);
-  padding: 0.2rem;
-}
-.learn-header-title { font-size: 0.95rem; font-weight: 800; color: var(--dark); }
-.learn-header-sub { font-size: 0.72rem; color: var(--gray-3); }
-
-.learn-body { max-width: 480px; margin: 0 auto; padding: 1rem; }
-
-/* 비디오 */
-.video-wrap {
-  border-radius: 12px;
-  overflow: hidden;
-  aspect-ratio: 16/9;
-  background: #000;
-  margin-bottom: 1rem;
-}
-.video-wrap iframe { width: 100%; height: 100%; border: none; }
-.video-placeholder {
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  height: 100%; color: #666; gap: 0.5rem;
-  font-size: 0.9rem; text-align: center; padding: 1rem;
-}
-
-/* 텍스트 학습 카드 */
-.learn-card {
-  background: var(--white);
-  border-radius: 12px;
-  overflow: hidden;
-  margin-bottom: 1rem;
-  box-shadow: 0 2px 8px rgba(27,42,74,0.07);
-}
-.lc-header {
-  padding: 0.85rem 1rem;
-  display: flex; align-items: center; gap: 0.6rem;
-}
-.lc-icon { font-size: 1.2rem; }
-.lc-title { font-size: 0.9rem; font-weight: 800; color: var(--white); }
-.lc-body { padding: 1rem; }
-.lc-key {
-  background: var(--gray-1);
-  border-radius: 8px;
-  padding: 0.8rem;
-  margin-bottom: 0.8rem;
-  font-size: 0.86rem;
-  line-height: 1.65;
-  color: var(--dark);
-}
-.lc-law {
-  background: #EEF4FF;
-  border-left: 3px solid var(--kyf-blue);
-  border-radius: 0 7px 7px 0;
-  padding: 0.65rem 0.8rem;
-  font-size: 0.78rem;
-  color: #1A3A6A;
-  line-height: 1.5;
-  margin-bottom: 0.8rem;
-}
-.lc-law-label { font-size: 0.65rem; font-weight: 700; color: var(--kyf-blue); margin-bottom: 0.25rem; letter-spacing: 0.06em; }
-.lc-case {
-  background: #FFF3E0;
-  border-radius: 8px;
-  padding: 0.65rem 0.8rem;
-  font-size: 0.78rem;
-  color: #7C3A08;
-  line-height: 1.5;
-}
-.lc-case-label { font-size: 0.65rem; font-weight: 700; color: var(--orange); margin-bottom: 0.25rem; letter-spacing: 0.06em; }
-.bullet-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.5rem; }
-.bullet-list li { display: flex; gap: 0.5rem; font-size: 0.84rem; line-height: 1.5; }
-.bullet-list li::before { content: '▸'; color: var(--kyf-blue); font-size: 0.7rem; flex-shrink: 0; margin-top: 0.15rem; }
-
-.next-btn {
-  width: 100%;
-  padding: 0.9rem;
-  background: linear-gradient(135deg, var(--kyf-blue), var(--kyf-green));
-  color: var(--white);
-  border: none;
-  border-radius: 12px;
-  font-size: 1rem;
-  font-weight: 800;
-  cursor: pointer;
-  font-family: inherit;
-  margin-top: 0.5rem;
-}
-
-/* ════════════════════════
-   SCREEN 4: KoROAD 채용 홍보
-════════════════════════ */
-#sc-recruit {
-  min-height: 100vh;
-  background: var(--gray-1);
-}
-.recruit-header {
-  background: linear-gradient(135deg, var(--koroad-red), #8B1A1A);
-  padding: 1.5rem;
-  color: var(--white);
-  text-align: center;
-}
-.recruit-header h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 0.3rem; }
-.recruit-header p { font-size: 0.8rem; opacity: 0.8; }
-
-.recruit-body { max-width: 480px; margin: 0 auto; padding: 1.2rem 1rem; }
-
-.recruit-video-wrap {
-  border-radius: 12px;
-  overflow: hidden;
-  aspect-ratio: 16/9;
-  background: #000;
-  margin-bottom: 1.2rem;
-}
-.recruit-video-wrap iframe { width: 100%; height: 100%; border: none; }
-
-.recruit-card {
-  background: var(--white);
-  border-radius: 12px;
-  padding: 1.2rem;
-  margin-bottom: 1rem;
-  box-shadow: 0 2px 8px rgba(27,42,74,0.07);
-}
-.recruit-card h3 { font-size: 1rem; font-weight: 800; color: var(--koroad-red); margin-bottom: 0.7rem; }
-.recruit-card p { font-size: 0.87rem; line-height: 1.65; color: var(--dark); margin-bottom: 0.4rem; }
-.recruit-card strong { color: var(--kyf-blue); }
-
-.tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
-.tag {
-  padding: 0.3rem 0.7rem;
-  border-radius: 99px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  background: #EEF6FF;
-  color: var(--kyf-blue);
-  border: 1px solid #C0D8F5;
-}
-
-.done-btn {
-  width: 100%;
-  padding: 0.9rem;
-  background: linear-gradient(135deg, var(--koroad-red), #C01818);
-  color: var(--white);
-  border: none;
-  border-radius: 12px;
-  font-size: 1rem;
-  font-weight: 800;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-/* 프로그레스 바 */
-.progress-bar {
-  height: 3px;
-  background: var(--gray-2);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--kyf-blue), var(--kyf-green));
-  transition: width 0.4s;
-}
-
-@media (max-width: 480px) {
-  .landing-title { font-size: 2.6rem; }
-  .region-grid { grid-template-columns: repeat(3, 1fr); }
-}
+:root{--ink:#1B2A4A;--blue:#22689F;--green:#1F7A55;--line:#D5DDE9;--soft:#F3F6FA;--sky:#BFE3FF;--pink:#FFC6DD;--lilac:#DCC8FF;--mint:#C8F5E1;--yellow:#FFE27A;--red:#C9303A;--ground:var(--sky)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif;color:var(--ink);background:#E9EEF5;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;font-size:16px}
+h1,h2,h3,.han{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;line-height:1.22;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-align:left}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2B7CC1;outline-offset:3px}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:#fff;position:relative;padding-bottom:env(safe-area-inset-bottom)}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;min-height:56px}
+.bar .t{font-weight:700;font-size:15px;flex:1}
+.icon{width:44px;height:44px;display:grid;place-items:center;margin-left:-10px}
+.pad{padding:24px 20px 40px}
+.hero{background:var(--ground);padding:28px 20px 30px}
+.hero h1{font-size:46px}.hero h2{font-size:34px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:14px 18px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:17px;text-align:center}
+.btn.sub{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn:disabled{background:#C3CCDA;color:#46536E;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:9px 16px;border:2px solid var(--line);border-radius:12px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.q{font-weight:900;font-size:19px;margin-bottom:10px}
+.small{font-size:14px;color:#46536E}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;min-height:56px;padding:14px 0;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1}
+details[open]>summary::after{content:"\2212"}
+details .in{padding:0 0 18px;font-size:15px}
+.in ul,.plain{padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.mod{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;width:100%;padding:14px;border-radius:18px;background:var(--g);min-height:104px}
+.mod svg{width:64px;height:64px}
+.mod .han{font-size:23px}
+.mod .s{font-size:14px;margin-top:3px;font-weight:500}
+.mod.done .s::after{content:" · 완료";font-weight:900}
+.lab{font-weight:900;font-size:14px;margin:26px 0 10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:14px;font-weight:500;min-height:56px}
+.opt i{flex:none;width:22px;height:22px;border:2px solid var(--ink);border-radius:50%;margin-top:2px}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.opt[aria-pressed=true] i{background:var(--ink);box-shadow:inset 0 0 0 4px #fff}
+.opt.ok{border-color:var(--green);background:#E9F8F1}.opt.no{border-color:var(--red);background:#FDEEEF}
+.opt b{display:block;font-size:14px}
+.opt.ok b{color:var(--green)}.opt.no b{color:var(--red)}
+.fb{background:var(--soft);border-radius:14px;padding:16px;font-size:16px}
+.steps{list-style:none;padding:0;position:relative;display:flex;flex-direction:column;gap:20px}
+.steps::before{content:"";position:absolute;left:21px;top:12px;bottom:12px;width:4px;background:var(--ink)}
+.steps li{display:grid;grid-template-columns:46px 1fr;gap:14px;position:relative}
+.steps .n{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:23px}
+.steps h3{font-size:22px;margin-bottom:2px}
+.say{background:var(--ink);color:#fff;border-radius:18px;padding:16px 18px;font-weight:700;font-size:17px}
+.tool{border:2px solid var(--ink);border-radius:20px;overflow:hidden}
+.tool .hd{padding:16px 16px 12px}.tool .hd h3{font-size:22px}
+.tool .bd{padding:0 16px 18px}
+.tool svg.scene{display:block;width:100%;height:auto}
+.res{padding:16px;background:var(--g);min-height:112px}
+.res .han{font-size:26px}
+.check{list-style:none;padding:0;display:flex;flex-direction:column}
+.check li{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:500}
+.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0E1830;color:#fff}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.72}
+.vid span{position:absolute;left:16px;right:16px;bottom:14px;font-weight:700;display:flex;gap:10px;align-items:center}
+.vid iframe{width:100%;height:100%;border:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.score{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.pill{font-weight:700;font-size:14px;padding:4px 10px;border-radius:8px;background:var(--soft);white-space:nowrap}
+.pill.y{background:#D8F2E5;color:#155C3F}
+#ov{position:fixed;inset:0;background:rgba(14,24,48,.92);z-index:20;overflow:auto;padding:20px;display:none}
+#ov.on{display:block}
+#ov .box{max-width:420px;margin:0 auto;color:#fff;display:flex;flex-direction:column;gap:14px}
+#ov img{width:100%;border-radius:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:360px){.hero h1{font-size:40px}.hero h2{font-size:30px}}
 </style>
 </head>
 <body>
-
-<!-- ════ SCREEN 0: 랜딩 ════ -->
-<div class="screen active" id="sc-landing">
-  <div class="landing-inner">
-    <div class="badge-row">
-      <div class="badge">KoROAD × 청년재단</div>
-      <div class="badge green">2026 청년안전프로젝트</div>
-    </div>
-
-    <div class="landing-title">SAFE<br>YOUNG</div>
-    <div class="landing-sub">청년을 위한 교통안전 드라이빙 스쿨</div>
-    <div class="landing-tagline">첫 핸들, 첫 라이딩 — 시작부터 안전하게 🏍️</div>
-
-    <!-- 인트로 영상 -->
-    <div class="intro-video-wrap">
-      <iframe src="https://www.youtube.com/embed/N86F3Ih_gOM"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen></iframe>
-    </div>
-
-    <div class="question-box">
-      <p>청년 여러분,<br><span>당신은 정말 안전한 운전자입니까?</span><br>
-      2025년 기준 20~39세 청년이 낸 교통사고 <strong style="color:#FFD080;">45,294건</strong></p>
-    </div>
-
-    <button class="start-btn" onclick="goInfo()">
-      지금 교육 시작하기 →
-    </button>
-
-    <div class="partner-row">
-      <span class="partner-name">🚦 한국도로교통공단</span>
-      <span>×</span>
-      <span class="partner-name">🌟 한국청년재단</span>
-    </div>
-  </div>
-</div>
-
-<!-- ════ SCREEN 1: 개인정보 ════ -->
-<div class="screen" id="sc-info">
-  <div class="progress-bar"><div class="progress-fill" style="width:25%"></div></div>
-  <div class="info-header">
-    <h2>📋 간단한 정보를 알려주세요</h2>
-    <p>개인정보는 수집되지 않으며, 교육 통계 목적으로만 활용됩니다.</p>
-  </div>
-  <div class="info-body">
-
-    <div class="info-section">
-      <div class="info-label">연령대</div>
-      <div class="chip-grid" id="age-grid">
-        <button class="chip" onclick="selChip(this,'age','20-25세')">20~25세</button>
-        <button class="chip" onclick="selChip(this,'age','26-30세')">26~30세</button>
-        <button class="chip" onclick="selChip(this,'age','31-35세')">31~35세</button>
-        <button class="chip" onclick="selChip(this,'age','36-40세')">36~40세</button>
-      </div>
-    </div>
-
-    <div class="info-section">
-      <div class="info-label">성별</div>
-      <div class="chip-grid" id="gender-grid">
-        <button class="chip" onclick="selChip(this,'gender','남')">남</button>
-        <button class="chip" onclick="selChip(this,'gender','여')">여</button>
-        <button class="chip" onclick="selChip(this,'gender','기타')">기타</button>
-      </div>
-    </div>
-
-    <div class="info-section">
-      <div class="info-label">거주 지역</div>
-      <div class="region-grid" id="region-grid">
-        <button class="region-btn" onclick="selRegion(this,'서울')">서울</button>
-        <button class="region-btn" onclick="selRegion(this,'경기')">경기</button>
-        <button class="region-btn" onclick="selRegion(this,'인천')">인천</button>
-        <button class="region-btn" onclick="selRegion(this,'부산')">부산</button>
-        <button class="region-btn" onclick="selRegion(this,'대구')">대구</button>
-        <button class="region-btn" onclick="selRegion(this,'대전')">대전</button>
-        <button class="region-btn" onclick="selRegion(this,'광주')">광주</button>
-        <button class="region-btn" onclick="selRegion(this,'울산')">울산</button>
-        <button class="region-btn" onclick="selRegion(this,'세종')">세종</button>
-        <button class="region-btn" onclick="selRegion(this,'강원')">강원</button>
-        <button class="region-btn" onclick="selRegion(this,'충북')">충북</button>
-        <button class="region-btn" onclick="selRegion(this,'충남')">충남</button>
-        <button class="region-btn" onclick="selRegion(this,'전북')">전북</button>
-        <button class="region-btn" onclick="selRegion(this,'전남')">전남</button>
-        <button class="region-btn" onclick="selRegion(this,'경북')">경북</button>
-        <button class="region-btn" onclick="selRegion(this,'경남')">경남</button>
-        <button class="region-btn" onclick="selRegion(this,'제주')">제주</button>
-      </div>
-    </div>
-
-    <div class="info-section">
-      <div class="info-label">직업</div>
-      <div class="chip-grid" id="job-grid">
-        <button class="chip" onclick="selChip(this,'job','준비중')">준비중</button>
-        <button class="chip" onclick="selChip(this,'job','학생')">학생</button>
-        <button class="chip" onclick="selChip(this,'job','직장인')">직장인</button>
-        <button class="chip" onclick="selChip(this,'job','자영업')">자영업</button>
-        <button class="chip" onclick="selChip(this,'job','프리랜서')">프리랜서</button>
-        <button class="chip" onclick="selChip(this,'job','기타')">기타</button>
-      </div>
-    </div>
-
-    <button class="btn-primary" onclick="goTopics()">관심 주제 선택하기 →</button>
-  </div>
-</div>
-
-<!-- ════ SCREEN 2: 관심분야 선택 ════ -->
-<div class="screen" id="sc-topics">
-  <div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
-  <div class="topics-header">
-    <h2>🎯 어떤 내용이 궁금하신가요?</h2>
-    <p>관심 있는 주제를 골라 집중 학습할 수 있습니다</p>
-  </div>
-  <div class="topics-body">
-
-    <div class="topic-card" onclick="startLearn(1)">
-      <div class="tc-icon" style="background:#EEF4FF;">🚦</div>
-      <div>
-        <div class="tc-hook" style="color:var(--kyf-blue);">MODULE 01 · 신호 및 중앙선</div>
-        <div class="tc-title">"다른 사람들처럼만 하면 되지,<br>큰거 아니야?"</div>
-      </div>
-      <div class="tc-arrow">›</div>
-    </div>
-
-    <div class="topic-card" onclick="startLearn(2)">
-      <div class="tc-icon" style="background:#FFF3E0;">💨</div>
-      <div>
-        <div class="tc-hook" style="color:var(--orange);">MODULE 02 · 속도</div>
-        <div class="tc-title">"달릴 땐 달려줘야 하지<br>않나?"</div>
-      </div>
-      <div class="tc-arrow">›</div>
-    </div>
-
-    <div class="topic-card" onclick="startLearn(3)">
-      <div class="tc-icon" style="background:#FEF2F2;">🍺</div>
-      <div>
-        <div class="tc-hook" style="color:var(--koroad-red);">MODULE 03 · 음주운전</div>
-        <div class="tc-title">"이것도 음주운전이라고?"</div>
-      </div>
-      <div class="tc-arrow">›</div>
-    </div>
-
-    <div class="topic-card" onclick="startLearn(4)">
-      <div class="tc-icon" style="background:#F3EFF8;">🚗</div>
-      <div>
-        <div class="tc-hook" style="color:var(--purple);">MODULE 04 · 차량관리</div>
-        <div class="tc-title">"요즘 차 잘 나와서 그냥<br>대충 하면 될텐데"</div>
-      </div>
-      <div class="tc-arrow">›</div>
-    </div>
-
-    <div class="topic-card" onclick="startLearn(5)">
-      <div class="tc-icon" style="background:#E8F4EF;">⚖️</div>
-      <div>
-        <div class="tc-hook" style="color:var(--kyf-green);">MODULE 05 · 교통사고처리특례법</div>
-        <div class="tc-title">"내가 빨간줄이 가게<br>된다고?"</div>
-      </div>
-      <div class="tc-arrow">›</div>
-    </div>
-
-    <div class="topic-card" onclick="startLearn(6)">
-      <div class="tc-icon" style="background:#1A2535;">🔴</div>
-      <div>
-        <div class="tc-hook" style="color:#F5A623;">MODULE 06 · 특정범죄가중처벌법</div>
-        <div class="tc-title">"교통사고일 뿐이었는데...<br>내가 특가법 가해자라니"</div>
-      </div>
-      <div class="tc-arrow" style="color:#999;">›</div>
-    </div>
-
-    <button class="btn-primary" onclick="goRecruit()" style="margin-top:0.5rem;background:linear-gradient(135deg,#1A2535,#2B7CC1);">
-      🎬 KoROAD 채용 영상 보기
-    </button>
-  </div>
-</div>
-
-<!-- ════ SCREEN 3: 학습 ════ -->
-<div class="screen" id="sc-learn">
-  <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
-  <div class="learn-header">
-    <button class="back-btn" onclick="goBack()">←</button>
-    <div>
-      <div class="learn-header-title" id="learn-title"></div>
-      <div class="learn-header-sub" id="learn-sub"></div>
-    </div>
-  </div>
-  <div class="learn-body" id="learn-body"></div>
-</div>
-
-<!-- ════ SCREEN 4: KoROAD 채용 홍보 ════ -->
-<div class="screen" id="sc-recruit">
-  <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
-  <div class="recruit-header">
-    <h2>🎓 KoROAD와 함께 일하고 싶다면?</h2>
-    <p>미미미누와 함께 한국도로교통공단을 만나보세요!</p>
-  </div>
-  <div class="recruit-body">
-
-    <div class="recruit-video-wrap">
-      <iframe src="https://www.youtube.com/embed/O0CQLwvbHE8"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen></iframe>
-    </div>
-
-    <div class="recruit-card">
-      <h3>🚦 한국도로교통공단(KoROAD)이란?</h3>
-      <p><strong>도로교통법</strong>에 근거하여 설립된 공공기관으로, 교통안전교육·면허시험·교통사고 분석·국제협력 등 대한민국 교통안전을 책임지는 기관입니다.</p>
-      <p>청년 여러분이 방금 배운 이 교육 콘텐츠도 <strong>KoROAD 교육본부</strong>가 만들었습니다.</p>
-      <div class="tag-row">
-        <span class="tag">공공기관</span>
-        <span class="tag">교통안전</span>
-        <span class="tag">교육</span>
-        <span class="tag">면허시험</span>
-        <span class="tag">TAAS 통계</span>
-        <span class="tag">국제협력</span>
-      </div>
-    </div>
-
-    <div class="recruit-card">
-      <h3>📌 채용 정보</h3>
-      <p>▸ 매년 <strong>신입·경력 공개채용</strong> 실시</p>
-      <p>▸ 전공 무관 지원 가능 (교육학·법학·공학·행정학 등)</p>
-      <p>▸ 공식 채용 홈페이지: <strong>www.koroad.or.kr</strong></p>
-      <p>▸ 청년인턴·실습 프로그램도 수시 운영</p>
-    </div>
-
-    <button class="done-btn" onclick="showDone()">교육 완료 ✓</button>
-  </div>
-</div>
-
-<!-- ════ SCREEN 5: 완료 ════ -->
-<div class="screen" id="sc-done">
-  <div style="min-height:100vh;background:linear-gradient(160deg,#0A1A3A,#2B7CC1,#3AAA7A);display:flex;align-items:center;justify-content:center;padding:2rem;">
-    <div style="text-align:center;max-width:360px;">
-      <div style="font-size:4rem;margin-bottom:1rem;">🏆</div>
-      <div style="font-size:2rem;font-weight:900;color:white;margin-bottom:0.5rem;">SAFE YOUNG</div>
-      <div style="font-size:1rem;color:rgba(255,255,255,0.8);margin-bottom:2rem;">교육을 완료했습니다!</div>
-      <div style="background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.25);border-radius:14px;padding:1.2rem;color:white;font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem;">
-        <div style="color:#B0FFD0;font-weight:700;margin-bottom:0.5rem;">안전한 도로는 여러분이 만듭니다 🛣️</div>
-        오늘 배운 내용을 일상에서 실천해 주세요.<br>
-        한국도로교통공단이 응원합니다.
-      </div>
-      <button onclick="location.reload()" style="width:100%;padding:0.9rem;background:white;color:#2B7CC1;border:none;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;font-family:inherit;">처음으로 돌아가기</button>
-    </div>
-  </div>
-</div>
-
+<main id="app"></main>
+<div id="ov" role="dialog" aria-modal="true" aria-label="체크리스트 이미지"></div>
 <script>
-// ── 상태 ──
-let info = { age:'', gender:'', region:'', job:'' };
-let currentLearn = 0;
-
-// ── 학습 콘텐츠 ──
-const MODULES = {
-  1: {
-    title: '"다른 사람들처럼만 하면 되는 거 아니야?"',
-    sub: 'MODULE 01 · 신호 및 중앙선 위반',
-    color: '#2B7CC1',
-    bg: '#EEF4FF',
-    icon: '🚦',
-    videoUrl: 'https://www.youtube.com/embed/qjYT-tcXSLw?si=BexlcCg7jkibEeHf',
-    key: `신호 위반과 중앙선 침범은 <strong>교통사고처리특례법 12대 중과실</strong>에 해당합니다. 종합보험에 가입했어도 <strong>형사처벌을 피할 수 없습니다.</strong> "나 하나쯤은 괜찮겠지"가 가장 위험한 생각입니다.`,
-    law: '도로교통법 제5조 (신호 준수) / 제13조 (중앙선 침범 금지)\n교통사고처리특례법 제3조 제2항 제1호·제2호',
-    points: [
-      '신호 위반으로 인한 사고 — 종합보험 가입과 무관하게 형사입건',
-      '중앙선 침범: 정면충돌 사고의 주요 원인, 사망사고로 이어지는 비율 1위',
-      '우회전 신호등 신설(2023) — 보행자 신호 시 일시정지 의무화',
-      '황색 신호에 가속하는 행동 — 신호위반으로 단속 가능',
-      '20대 운전자 신호위반 단속 비율이 전 연령대 중 높은 편 (경찰청 통계)',
-    ],
-    caseNote: '2025년 한 20대 운전자가 황색 신호에 교차로를 통과하다 직진 차량과 충돌, 동승자 1명이 사망하는 사고가 발생했습니다. "황색은 빨리 가는 신호"라는 착각이 부른 비극입니다.',
-  },
-  2: {
-    title: '"달릴 땐 달려줘야 하지 않나?"',
-    sub: 'MODULE 02 · 속도위반',
-    color: '#E07020',
-    bg: '#FFF3E0',
-    icon: '💨',
-    videoUrl: '',
-    key: `속도는 단순히 빠름의 문제가 아닙니다. <strong>제동거리는 속도의 제곱에 비례</strong>합니다. 60km/h에서 80km/h로 올리면 사망 위험은 <strong>5배</strong> 이상 증가합니다.`,
-    law: '도로교통법 제17조 (최고속도 준수)\n도로교통법 시행규칙 제19조 (악천후 감속 의무)\n교통사고처리특례법 제3조 제2항 제3호 (20km/h 초과 속도위반)',
-    points: [
-      '제한속도 20km/h 초과 → 12대 중과실 (종합보험 무관, 형사처벌)',
-      '스쿨존 30km/h 초과 → 범칙금 2배, 벌점 2배 가중 적용',
-      '고속도로 과속 100km/h 초과 → 면허정지 수준 벌점',
-      '고속도로 최저속도(50km/h) 미달도 단속 대상',
-      '비·눈·안개 시 최고속도 20~50% 감속 의무',
-    ],
-    caseNote: '배달 라이더 사망사고의 상당수가 과속과 연관됩니다. "이 길은 항상 빠르게 달려도 됐는데"가 아닌, 오늘의 도로 상황을 매번 새로 판단해야 합니다.',
-  },
-  3: {
-    title: '"이것도 음주운전이라고?"',
-    sub: 'MODULE 03 · 음주·약물 운전',
-    color: '#E03030',
-    bg: '#FEF2F2',
-    icon: '🍺',
-    videoUrl: 'https://www.youtube.com/embed/CtriROOJfhk?si=_kZmv39tfMamOreL',
-    key: `혈중알코올농도 <strong>0.03%</strong>부터 처벌 대상입니다. 소주 1~2잔이면 달합니다. "조금 마셨으니까"는 법정에서 통하지 않습니다.`,
-    law: '도로교통법 제44조 (음주운전 금지) — BAC 0.03% 이상 처벌\n도로교통법 제148조의2 (음주운전 가중처벌)\n10년 내 재범: 최대 징역 6년',
-    points: [
-      'BAC 0.03~0.08%: 면허정지 100일 + 벌금 최대 500만원',
-      'BAC 0.08% 이상: 면허취소 + 징역 1~5년 또는 벌금 500~2000만원',
-      '음주측정 거부: 면허취소 + 징역 1년 이상',
-      '수면제·항히스타민제(감기약) 복용 후 운전도 약물운전으로 처벌 가능',
-      '대리운전 비용이 아깝다? → 음주운전 적발 시 합산 비용은 최소 수백만원',
-    ],
-    caseNote: '2025년 기준 20대 음주운전 사망 유발은 전 연령대 중 최다입니다. "한 잔은 괜찮아"의 진실: BAC 0.03%는 소주 약 1.5잔(체중 70kg 기준)으로 도달합니다.',
-  },
-  4: {
-    title: '"요즘 차 잘 나와서 그냥 대충 하면 될텐데"',
-    sub: 'MODULE 04 · 차량 관리',
-    color: '#6B3FA0',
-    bg: '#F3EFF8',
-    icon: '🚗',
-    videoUrl: '',
-    key: `첨단 안전장치가 있어도 <strong>기본 정비를 소홀히 하면 소용없습니다.</strong> 타이어 공기압 하나가 생사를 가릅니다. 차량은 소유가 아닌 관리입니다.`,
-    law: '도로교통법 제48조 (안전운전 의무) — 차량 결함으로 인한 사고도 운전자 과실\n자동차관리법 제37조 (정기검사 의무)',
-    points: [
-      '타이어 마모한계선 이하 → 빗길 제동거리 2배 이상 증가',
-      '브레이크 오일 교환 주기 무시 → 고속 주행 중 제동 실패',
-      '전조등 불량 → 야간 보행자 사망사고의 주요 원인',
-      '블랙박스 SD카드 미관리 → 사고 시 유일한 증거 소멸',
-      '정기검사 미이행 → 과태료 + 보험 불인정 위험',
-    ],
-    caseNote: '타이어 공기압 부족 상태로 고속도로를 주행하다 타이어 파열로 중앙선을 침범, 상대 차량 탑승자가 사망한 사고가 매년 발생하고 있습니다.',
-  },
-  5: {
-    title: '"내가 빨간줄이 가게 된다고?"',
-    sub: 'MODULE 05 · 교통사고처리특례법',
-    color: '#3AAA7A',
-    bg: '#E8F4EF',
-    icon: '⚖️',
-    videoUrl: '',
-    key: `교통사고처리특례법은 <strong>종합보험 가입 시 형사처벌을 면제</strong>해주지만, <strong>12대 중과실</strong>은 예외입니다. 보험이 있어도 감옥에 갑니다.`,
-    law: '교통사고처리특례법 제3조 제2항\n12대 중과실: 신호위반, 중앙선침범, 과속(20km/h 초과), 앞지르기 위반, 철길건널목 위반, 횡단보도 보행자 보호 위반, 무면허, 음주·약물, 보도 침범, 승객추락방지 위반, 어린이보호구역 안전의무 위반, 화물고정 위반',
-    points: [
-      '12대 중과실 + 상해 → 피해자 합의 없이도 형사입건',
-      '종합보험 미가입 + 사고 → 무조건 형사처벌',
-      '사망사고: 종합보험·합의 무관, 무조건 형사처벌',
-      '중상해(불구·난치): 합의 못하면 형사처벌',
-      '뺑소니(도주): 종합보험 있어도 가중처벌 (징역 1년 이상)',
-    ],
-    caseNote: '"종합보험 들었으니 괜찮겠지"라고 생각했던 20대 운전자가 스쿨존에서 어린이를 다치게 한 뒤 형사입건된 사례가 있습니다. 스쿨존은 12대 중과실 적용 구역입니다.',
-  },
-  6: {
-    title: '"교통사고일 뿐이었는데... 내가 특가법 가해자라니"',
-    sub: 'MODULE 06 · 특정범죄가중처벌법',
-    color: '#1A2535',
-    bg: '#F0F2F5',
-    icon: '🔴',
-    videoUrl: '',
-    key: `특정범죄가중처벌법은 <strong>도주(뺑소니), 위험운전, 음주운전 사망</strong>에 대해 일반 교통사고와 <strong>차원이 다른 처벌</strong>을 규정합니다. "그냥 사고"는 없습니다.`,
-    law: '특정범죄가중처벌 등에 관한 법률 제5조의3 (도주차량 운전자 가중처벌)\n제5조의11 (위험운전 치사상 — 음주·약물 운전 중 사망 시 무기 또는 3년 이상 징역)',
-    points: [
-      '음주 + 사망사고: 무기징역 또는 3년 이상 징역 (특가법 제5조의11)',
-      '뺑소니 + 피해자 사망: 무기 또는 5년 이상 징역',
-      '뺑소니 + 피해자 상해: 1년 이상 징역 또는 500만~3000만원 벌금',
-      '위험운전(난폭운전) + 사망: 1년 이상 징역',
-      '유기(사고 후 방치) 후 도주: 일반 뺑소니보다 가중처벌',
-    ],
-    caseNote: '"술 먹고 사람 쳤는데 무서워서 도망쳤다" → 무기징역 구형도 가능합니다. 사고 직후 신고·구호 의무를 이행하면 감경 가능하지만, 도주하는 순간 특가법 적용으로 천양지차의 결과가 됩니다.',
-  },
+/* ═════════════ 운영 설정: 여기만 고치면 됩니다 ═════════════ */
+const CONFIG = {
+  BRAND: 'SAFE YOUNG',                 // 사업 명칭이 바뀌면 여기와 <title>만 수정
+  PARTNERS: '한국도로교통공단 × 청년재단',
+  SHEET_ENDPOINT: '',                  // Apps Script 웹앱 URL. 비워 두면 결과를 전송하지 않습니다
+  INTRO_VIDEO: 'N86F3Ih_gOM',
+  RECRUIT_VIDEO: 'O0CQLwvbHE8'
 };
 
-// ── 화면 전환 함수 ──
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0, 0);
-}
+/* ═════════════ 그림 ═════════════ */
+const I='#1B2A4A';
+const ICON={
+ accident:`<path d="M8 40h10l4-11h20l4 11h10v10H8z" fill="#fff" stroke="${I}" stroke-width="3"/><circle cx="19" cy="51" r="6" fill="${I}"/><circle cx="45" cy="51" r="6" fill="${I}"/><path d="M32 6v12M18 10l6 9M46 10l-6 9" stroke="#C9303A" stroke-width="5" stroke-linecap="round"/>`,
+ turn:`<rect x="6" y="6" width="52" height="52" rx="12" fill="${I}"/><path d="M22 50V34a10 10 0 0 1 10-10h14" fill="none" stroke="#fff" stroke-width="6"/><path d="M38 14l11 10-11 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+ merge:`<rect x="6" y="4" width="52" height="56" rx="8" fill="${I}"/><path d="M32 6v52" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/><rect x="12" y="32" width="14" height="22" rx="5" fill="#fff"/><path d="M19 28C19 18 44 24 44 12" fill="none" stroke="#FFE27A" stroke-width="4"/><path d="M38 16l6-6 6 6" fill="none" stroke="#FFE27A" stroke-width="4" stroke-linecap="round"/>`,
+ rain:`<circle cx="32" cy="36" r="22" fill="#fff" stroke="#C9303A" stroke-width="7"/><text x="32" y="44" text-anchor="middle" font-size="21" font-weight="900" fill="${I}">80</text><path d="M12 4l-4 11M32 2l-2 7M52 4l-4 11" stroke="${I}" stroke-width="4" stroke-linecap="round"/>`,
+ kick:`<circle cx="15" cy="52" r="7" fill="${I}"/><circle cx="50" cy="52" r="7" fill="${I}"/><path d="M15 46h28l7 4L42 12h-9" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+ drink:`<path d="M16 8h24l-3 26a9 9 0 0 1-18 0z" fill="#fff" stroke="${I}" stroke-width="4"/><path d="M28 43v13M18 57h20" stroke="${I}" stroke-width="5" stroke-linecap="round"/><path d="M8 56L56 8" stroke="#C9303A" stroke-width="6" stroke-linecap="round"/>`
+};
+const icon=k=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ICON[k]}</svg>`;
+const CHK=`<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="6" fill="none" stroke="${I}" stroke-width="2.5"/><path d="M7 13l4 4 8-9" fill="none" stroke="${I}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const BACK=`<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="${I}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-function goInfo()    { showScreen('sc-info'); }
-function goBack()    { showScreen('sc-topics'); }
-function goRecruit() { showScreen('sc-recruit'); }
-function showDone()  { showScreen('sc-done'); }
+/* ═════════════ 학습 내용 ═════════════
+   pre: 배우기 전 상황 문제(정답은 학습 뒤 공개) / post: 배운 뒤 새 상황 문제
+   opts의 첫 번째가 정답이며 화면에서는 섞어서 보여 줍니다. */
+const M={
+accident:{t:'사고 났다. 지금 뭐부터?',s:'현장 순서와 합의금 대처',g:'#FFC6DD',
+ pre:{q:'가벼운 접촉사고가 났어요. 상대가 "하루 일당을 지금 보내 달라"고 합니다. 가장 알맞은 행동은?',opts:['보험사에 접수하고, 보험사를 통해 이야기하자고 말한다','금액이 크지 않으면 바로 송금하고 끝낸다','내 잘못이라는 각서를 써 주고 자리를 정리한다'],why:'과실과 금액은 현장에서 바로 정할 수 없어요. 기록을 남기고 보험사에 접수하면, 이후 협의는 절차에 따라 진행됩니다.'},
+ post:{q:'주차하다가 세워진 차를 긁었는데 차 주인이 없어요. 어떻게 할까요?',opts:['사진을 찍고 이름과 전화번호를 남긴 뒤 차 주인에게 연락한다','사람이 안 다쳤으니 그냥 가도 된다','누가 보고 있을 때만 연락처를 남긴다'],why:'세워진 차만 부서진 사고라도 피해자에게 이름과 전화번호 등을 알려야 해요. 알리지 않으면 처벌받을 수 있어요.'},
+ steps:[['멈추고, 비상등','바로 차를 세우고 비상등을 켜요. 고속도로라면 차 안이나 차 뒤에 있지 말고 가드레일 밖으로 피해요.'],['다친 사람부터','다친 사람이 있으면 119와 112에 알려요. 크게 다친 사람은 함부로 옮기지 않아요.'],['찍고, 저장하고','차 위치, 파손 부위, 번호판, 주변 도로를 찍고 블랙박스 영상을 따로 저장해요.'],['연락처 교환, 보험 접수','서로 연락처를 주고받고 보험사에 전화해요.']],
+ say:'"보험사에 접수했습니다. 보험사 통해서 이야기할게요."',
+ check:['멈추고 비상등 켜기','다친 사람 확인, 119·112','차 위치·파손·번호판 사진','블랙박스 영상 저장','연락처 교환','보험사 접수, 접수번호 적어 두기','각서와 현장 송금은 하지 않기'],
+ more:[['경찰에 꼭 신고해야 하나요?','<ul><li>사람이 다쳤다면 바로 신고해야 해요.</li><li>차만 부서졌고, 도로에서 위험을 막고 차가 다닐 수 있게 조치했다면 신고 의무에서 빠져요.</li><li>그래도 상대가 협조하지 않거나 다툼이 크면 신고해 기록을 남기는 편이 안전해요.</li></ul><p class="small" style="margin-top:8px">도로교통법 제54조</p>'],
+  ['그냥 가 버리면 어떻게 되나요?','<ul><li>구호 등 필요한 조치를 하지 않으면 5년 이하 징역 또는 1,500만 원 이하 벌금.</li><li>다친 사람을 두고 달아나면 특정범죄가중처벌법이 적용돼요. 피해자가 다치면 1년 이상 유기징역 또는 500만~3,000만 원 벌금, 사망하면 무기 또는 5년 이상 징역이에요.</li></ul><p class="small" style="margin-top:8px">도로교통법 제148조, 특정범죄가중처벌법 제5조의3</p>'],
+  ['종합보험이 있으면 처벌은 없나요?','<p>사람이 다친 사고는 종합보험에 들었거나 합의하면 기소하지 않는 것이 원칙이에요. 하지만 사망 사고, 뺑소니와 아래 12가지는 예외예요. 중상해도 합의가 안 되면 처벌받을 수 있어요.</p><ul style="margin-top:8px"><li>신호·지시 위반, 중앙선 침범, 시속 20km 초과 과속</li><li>앞지르기·끼어들기 금지 위반, 철길건널목 위반, 횡단보도 보행자 보호 위반</li><li>무면허, 음주·약물, 보도 침범</li><li>승객 추락 방지 위반, 어린이보호구역 안전운전 위반, 화물 고정 위반</li></ul><p class="small" style="margin-top:8px">교통사고처리 특례법 제3조·제4조</p>']]},
+turn:{t:'빨간불인데 우회전, 가도&nbsp;돼?',s:'신호와 횡단보도별 정답',g:'#C8F5E1',vid:['qjYT-tcXSLw','신호와 중앙선, 영상으로 보기'],
+ pre:{q:'앞 신호가 빨간불이에요. 횡단보도에는 아무도 없어요. 우회전하려면?',opts:['정지선 앞에서 완전히 멈춘 뒤, 살피고 돌아간다','사람이 없으니 천천히 가면서 돌아간다','앞차가 멈췄다 갔으면 나는 그대로 따라간다'],why:'빨간불이면 사람이 없어도 멈춰야 해요. 앞차가 멈췄어도 내 차가 따로 멈춰야 합니다.'},
+ post:{q:'빨간불에 멈춰 보행자를 살피는데 뒤차가 경적을 울려요. 어떻게 할까요?',opts:['다 살필 때까지 그대로 멈춰 있다가 안전할 때 간다','뒤차에 방해되니 바로 출발한다','창문을 열고 뒤차 운전자에게 따진다'],why:'경적이 울려도 멈춰서 살필 의무는 그대로예요. 뒤차가 내 사고를 책임져 주지 않아요.'},
+ steps:[['멈춘다','앞 신호가 빨간불이면 정지선 앞에서 바퀴를 완전히 세워요.'],['살핀다','건너는 사람, 왼쪽에서 오는 차를 확인해요.'],['돌고, 또 살핀다','돌아서 만난 횡단보도에 건너거나 건너려는 사람이 있으면 다시 멈춰요.']],
+ tool:'turn',
+ check:['빨간불이면 사람이 없어도 완전히 멈추기','앞차를 따라가지 않고 내 차도 멈추기','돌아서 만나는 횡단보도 또 살피기','우회전 신호등은 초록 화살표에만','경적에 떠밀려 출발하지 않기'],
+ more:[['어기면 어떻게 되나요?','<table><tr><th>위반</th><th>승용차 범칙금</th><th>벌점</th></tr><tr><td>빨간불에 멈추지 않고 우회전</td><td>6만 원</td><td>15점</td></tr><tr><td>횡단보도 보행자 보호 위반</td><td>6만 원</td><td>10점</td></tr></table><p style="margin-top:8px">경찰청은 2026년 12월 21일부터 2027년 3월 20일까지 우회전을 집중 단속해요.</p>'],
+  ['노란불과 중앙선도 헷갈려요','<ul><li>노란불은 빨리 지나가라는 신호가 아니에요. 정지선 앞이면 멈춰요. 이미 교차로에 들어섰다면 빠르게 빠져나가요.</li><li>노란 실선 중앙선은 넘지 않아요. 유턴은 유턴 표시가 있는 곳에서 해요.</li><li>신호 위반과 중앙선 침범으로 사람이 다치면 종합보험이 있어도 처벌받을 수 있어요.</li></ul>']]},
+merge:{t:'안 끼워 주면 어떡하지?',s:'간격 보는 법과 마음가짐',g:'#DCC8FF',
+ pre:{q:'옆 차로로 가고 싶은데, 거울 속 뒤차가 점점 커지고 있어요. 어떻게 할까요?',opts:['뒤차를 먼저 보내고 그다음 간격에 들어간다','깜빡이를 켰으니 지금 바로 들어간다','속도를 크게 줄여 거의 멈췄다가 들어간다'],why:'거울 속 차가 커진다는 건 나보다 빨리 다가온다는 뜻이에요. 먼저 보내면 뒤에 새 간격이 생겨요.'},
+ post:{q:'나가야 할 출구가 바로 앞인데 옆 차로가 꽉 막혀 있어요. 어떻게 할까요?',opts:['이번 출구를 지나치고 다음 길로 돌아온다','실선이지만 급하니 끼어든다','출구 앞에 멈춰서 자리가 날 때까지 기다린다'],why:'몇 분 늦는 것이 사고보다 낫습니다. 내비게이션이 새 길을 알려 줘요.'},
+ steps:[['깜빡이 먼저','차로를 바꾸기 30m 전부터 켜요. 고속도로는 100m 전부터예요.'],['거울 보고, 고개 돌려','거울에 안 보이는 곳이 있어요. 어깨 너머로 한 번 더 확인해요.'],['속도를 맞춰 비스듬히','옆 차로 흐름에 속도를 맞추고 천천히 비스듬히 들어가요. 들어간 뒤 깜빡이를 꺼요.']],
+ tool:'mirror',
+ check:['깜빡이는 30m 전, 고속도로 100m 전','거울 속 차가 커지면 먼저 보내기','어깨 너머로 사각지대 확인','속도는 옆 차로 흐름에 맞추기','실선에서는 차로 바꾸지 않기','못 들어가면 다음 길로'],
+ more:[['차로를 바꾸면 안 되는 곳은?','<ul><li>흰색 실선 등으로 차로 변경을 막아 둔 곳.</li><li>옆 차로에서 오는 차의 정상적인 통행을 방해할 우려가 있을 때.</li></ul><p class="small" style="margin-top:8px">도로교통법 제14조 제5항, 제19조 제3항</p>'],
+  ['누가 소리치거나 위협하면?','<ul><li>창문을 열거나 차에서 내려 맞대응하지 않아요.</li><li>문을 잠그고 안전한 곳으로 이동한 뒤 112에 신고해요.</li><li>블랙박스 영상을 저장해요.</li></ul>'],
+  ['초보를 만난 운전자라면','<p>깜빡이를 켠 차가 보이면 속도를 조금 늦춰 자리를 내주세요. 경적은 위험을 알릴 때만 써요.</p>']]},
+rain:{t:'비 오는 밤, 차선이 안 보여',s:'감속 기준과 차 점검',g:'#BFE3FF',
+ pre:{q:'제한속도 100km/h 고속도로에 비가 내려 길이 젖었어요. 최고 몇 km/h까지 달릴 수 있을까요?',opts:['80km/h','100km/h','90km/h'],why:'비로 길이 젖으면 제한속도에서 20%를 줄여야 해요. 100km/h 도로는 80km/h가 됩니다.'},
+ post:{q:'제한속도 80km/h 도로에서 폭우로 100m 앞이 안 보여요. 최고 몇 km/h일까요?',opts:['40km/h','64km/h','80km/h'],why:'폭우, 폭설, 안개로 100m 앞이 안 보이면 절반으로 줄여야 해요.'},
+ steps:[['속도부터 낮춘다','젖은 길은 20%, 100m 앞이 안 보이면 50%를 줄여요.'],['전조등을 켠다','내가 보기 위해서, 그리고 다른 차와 보행자에게 보이기 위해서예요.'],['거리를 벌린다','젖은 길에서는 멈추는 데 더 오래 걸려요. 앞차와 평소보다 훨씬 넉넉히 떨어져요.']],
+ tool:'rain',
+ check:['젖은 길은 제한속도에서 20% 감속','100m 앞이 안 보이면 50% 감속','전조등 켜기','앞차와 거리 넉넉히','타이어 마모, 와이퍼, 전조등 미리 점검','횡단보도 앞에서는 안 보여도 감속'],
+ more:[['과속하면 어떻게 되나요?','<ul><li>제한속도를 시속 20km 넘게 초과해 사람을 다치게 하면 종합보험이 있어도 처벌받을 수 있어요.</li><li>비 오는 날에는 줄어든 속도가 기준이에요.</li></ul>'],
+  ['차는 무엇을 점검하나요?','<ul><li>타이어: 홈 안의 마모한계선이 드러났으면 교체해요.</li><li>와이퍼: 닦은 자리에 줄이 남으면 바꿔요.</li><li>전조등·브레이크등: 벽이나 유리에 비춰 켜지는지 봐요.</li><li>블랙박스: 녹화가 되는지 한 달에 한 번 확인해요.</li></ul>'],
+  ['보행자일 때는?','<p>수요조사에서 한 응답자는 "운전을 해보니 보행자가 야간엔 특히 정말 안보이는 존재였습니다"라고 적었어요. 밤에는 밝은 옷을 입고, 길을 건널 때는 이어폰을 빼고 차가 멈췄는지 확인해요.</p>']]},
+kick:{t:'킥보드는 차야, 사람이야?',s:'보행자·라이더·운전자 시점',g:'#FFE27A',
+ pre:{q:'술을 한잔했어요. 집까지 1km, 공유 킥보드가 보입니다. 어떻게 할까요?',opts:['타지 않고 걷거나 택시, 대중교통을 이용한다','차가 아니니까 천천히 타고 간다','보도로만 달리면 괜찮다'],why:'전동킥보드도 음주운전 금지 대상이에요. 운전면허에도 영향을 줄 수 있어요.'},
+ post:{q:'친구와 둘인데 공유 킥보드가 한 대뿐이에요. 어떻게 할까요?',opts:['한 대에는 한 명만 타고, 한 명은 다른 방법으로 간다','가까운 거리니까 둘이 함께 탄다','헬멧을 한 명이라도 쓰면 함께 탈 수 있다'],why:'전동킥보드는 한 명만 탈 수 있어요. 둘이 타면 균형을 잡고 멈추기가 어려워져요.'},
+ steps:[['면허와 헬멧','원동기장치자전거 면허 이상이 있어야 하고, 만 16세부터 딸 수 있어요. 헬멧은 의무예요.'],['혼자서','한 대에 한 명만 타요.'],['자전거도로, 없으면 차도 오른쪽','보도로는 달리지 않아요. 횡단보도에서는 내려서 끌고 건너요.']],
+ tool:'view',
+ check:['면허와 헬멧 확인','한 대에 한 명','보도로 달리지 않기','횡단보도에서는 내려서 끌기','술 마셨으면 타지 않기','보행자를 막지 않게 세우기'],
+ more:[['배달 오토바이도 보도로 못 가나요?','<p>네. 오토바이도 차이므로 보도로 달릴 수 없어요. 보도를 지나야 하면 시동을 끄고 끌고 가요.</p>'],
+  ['달릴 길이 마땅치 않다면?','<p>전용도로가 없거나 보도가 울퉁불퉁하다는 의견이 수요조사에서도 여러 건 나왔어요. 길이 좁거나 차가 빠른 구간은 내려서 끌고 지나가는 편이 안전해요.</p>']]},
+drink:{t:'이것도 음주운전이라고?',s:'숙취, 측정 거부, 약까지',g:'#FFD3C2',vid:['CtriROOJfhk','음주운전, 영상으로 보기'],
+ pre:{q:'어젯밤 늦게까지 마시고 5시간 잤어요. 머리가 무겁고 술기운이 남아 있어요. 출근은?',opts:['운전하지 않고 대중교통이나 택시를 탄다','잤으니까 괜찮다. 평소처럼 운전한다','커피를 마시고 운전한다'],why:'잠이나 커피가 술을 바로 깨워 주지 않아요. 다음 날 아침에도 기준을 넘으면 음주운전이에요.'},
+ post:{q:'감기약을 먹었더니 졸리고 멍해요. 운전해야 할 일이 있어요. 어떻게 할까요?',opts:['운전하지 않고 다른 방법을 찾는다','처방받은 약이니 괜찮다','창문을 열고 천천히 운전한다'],why:'약 때문에 정상적으로 운전하기 어려운 상태라면 운전하면 안 돼요. 처방약이어도 마찬가지예요.'},
+ steps:[['0.03%부터 처벌','혈중알코올농도 0.03%부터 음주운전이에요. 몇 잔까지 괜찮은지는 사람마다 달라서, 한 잔이라도 마셨으면 운전하지 않아요.'],['마시기 전에 정한다','술자리에 차를 가져가지 않거나, 대리운전을 미리 정해 둬요.'],['약도 확인한다','졸음이 올 수 있는지 의사나 약사에게 묻고, 졸리면 운전하지 않아요.']],
+ check:['한 잔이라도 마셨으면 운전하지 않기','다음 날 아침 숙취 운전 하지 않기','술자리에는 차 두고 가기','약 먹기 전 졸음 여부 확인','친구가 음주운전하려 하면 말리기'],
+ more:[['처벌 기준 보기','<table><tr><th>혈중알코올농도</th><th>처벌</th></tr><tr><td>0.03~0.08% 미만</td><td>1년 이하 징역 또는 500만 원 이하 벌금</td></tr><tr><td>0.08~0.2% 미만</td><td>1~2년 징역 또는 500만~1,000만 원 벌금</td></tr><tr><td>0.2% 이상</td><td>2~5년 징역 또는 1,000만~2,000만 원 벌금</td></tr><tr><td>측정 거부</td><td>1~5년 징역 또는 500만~2,000만 원 벌금</td></tr></table><p class="small" style="margin-top:8px">도로교통법 제148조의2. 10년 안에 다시 적발되면 더 무거워져요.</p>'],
+  ['약물운전 처벌이 세졌다고요?','<p>2026년 4월 2일부터 5년 이하 징역 또는 2,000만 원 이하 벌금으로 올랐고, 약물 측정을 거부해도 처벌받아요. 처방약을 먹었다고 무조건 처벌하는 것은 아니며, 약 때문에 정상적으로 운전하기 어려운 상태가 기준이에요.</p>'],
+  ['사람이 다치거나 숨지면?','<p>술이나 약 때문에 정상적으로 운전하기 어려운 상태에서 사람을 숨지게 하면 무기 또는 3년 이상 징역이에요.</p><p class="small" style="margin-top:8px">특정범죄가중처벌법 제5조의11</p>']]}
+};
+const TRACK={
+ none:{n:'예비 운전자',d:'걷고 타는 지금부터, 면허 딴 다음까지',o:['kick','rain','turn','accident','drink','merge']},
+ new:{n:'도로가 낯선 운전자',d:'가장 막막한 상황부터',o:['merge','turn','accident','rain','drink','kick']},
+ daily:{n:'매주 운전하는 사람',d:'익숙해서 놓치기 쉬운 것부터',o:['accident','rain','turn','drink','kick','merge']}
+};
 
-function goTopics() {
-  showScreen('sc-topics');
-}
+/* ═════════════ 상태 ═════════════ */
+const KEY='safeyoung-v2';
+let S={info:{},track:null,res:{},pledge:'',sid:Math.random().toString(36).slice(2,10)};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.sid)S=o}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app'),ov=document.getElementById('ov');
+const $=(s,r=app)=>r.querySelector(s),$$=(s,r=app)=>[...r.querySelectorAll(s)];
+function show(h,ground){app.innerHTML=h;app.style.setProperty('--ground',ground||'#BFE3FF');scrollTo(0,0);const t=$('h1,h2');if(t){t.tabIndex=-1;t.style.outline='none';t.focus({preventScroll:true})}}
+const bar=(t,to)=>`<div class="bar"><button class="icon" data-go="${to}" aria-label="뒤로">${BACK}</button><div class="t">${t}</div></div>`;
+const vid=(id,t)=>`<button class="vid" data-vid="${id}" aria-label="${t} 재생"><img alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" onerror="this.remove()"><span><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M16 12l13 8-13 8z" fill="${I}"/></svg>${t}</span></button>`;
+const shuffle=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function send(type,d){if(!CONFIG.SHEET_ENDPOINT)return;try{fetch(CONFIG.SHEET_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type,sid:S.sid,ts:new Date().toISOString(),...S.info,track:S.track,...d})})}catch(e){}}
 
-// ── 선택 함수 ──
-function selChip(btn, key, val) {
-  const parent = btn.closest('.chip-grid') || btn.parentElement;
-  parent.querySelectorAll('.chip').forEach(b => b.classList.remove('selected'));
-  btn.classList.add('selected');
-  info[key] = val;
-}
-function selRegion(btn, val) {
-  document.querySelectorAll('.region-btn').forEach(b => b.classList.remove('selected'));
-  btn.classList.add('selected');
-  info.region = val;
-}
+/* ═════════════ 화면 ═════════════ */
+const V={
+ home(){const has=S.track;show(`<div class="hero"><p style="font-weight:700;font-size:14px">${CONFIG.PARTNERS}</p><h1 style="margin:14px 0 10px">면허는 땄는데<br>도로는<br>처음이라</h1><p style="font-weight:500">${CONFIG.BRAND} 모바일 교육. 내 상황에 맞는 주제만 골라 배워요.</p></div>
+ <div class="pad stack"><button class="btn" data-go="${has?'topics':'start'}">${has?'이어서 배우기':'시작하기'}</button>${has?'<button class="btn sub" data-go="start">처음부터 다시</button>':''}
+ <div style="margin-top:14px">${vid(CONFIG.INTRO_VIDEO,'청년, 당신은 안전한 운전자입니까?')}</div>
+ <p class="small">2025년 20~39세 운전자가 낸 교통사고는 45,294건으로, 전체의 23.4%예요. (한국도로교통공단 교통사고분석시스템)</p>
+ <p class="small">주제는 2026년 11~12월 수요조사에서 응답자가 직접 쓴 어려움을 바탕으로 골랐어요.</p></div>`)},
+ start(){const c=(k,a)=>`<div class="chips" role="group">${a.map(v=>`<button class="chip" data-k="${k}" data-v="${v}" aria-pressed="${S.info[k]===v}">${v}</button>`).join('')}</div>`;
+ show(bar('내 상황 알려주기','home')+`<div class="pad stack" style="gap:26px"><h2 style="font-size:30px">두 가지만<br>먼저 물어볼게요</h2>
+ <div><p class="q">운전면허가 있나요?</p>${c('license',['있어요','없어요'])}</div>
+ <div id="fq" ${S.info.license==='있어요'?'':'hidden'}><p class="q">얼마나 자주 운전하나요?</p>${c('freq',['거의 안 해요','한 달에 몇 번','매주 해요'])}</div>
+ <details><summary>통계용 정보 (선택)</summary><div class="in stack" style="gap:18px"><p class="small">건너뛰어도 돼요. 이름과 연락처는 묻지 않아요.</p>
+ <div><b>나이</b>${c('age',['19~24세','25~29세','30~34세','35~39세','그 외'])}</div><div><b>성별</b>${c('gender',['남','여','기타'])}</div><div><b>하는 일</b>${c('job',['준비 중','학생','직장인','자영업','프리랜서','기타'])}</div>
+ <div><b>사는 곳</b>${c('region',['서울','경기','인천','부산','대구','대전','광주','울산','세종','강원','충북','충남','전북','전남','경북','경남','제주'])}</div></div></details>
+ <p class="small">${CONFIG.SHEET_ENDPOINT?'고른 항목과 문제 풀이 결과는 교육 개선을 위한 통계로만 써요.':'고른 항목과 결과는 이 휴대폰에만 저장돼요.'}</p>
+ <button class="btn" id="ok" disabled>내 학습 순서 보기</button></div>`);
+ const chk=()=>{$('#fq').hidden=S.info.license!=='있어요';$('#ok').disabled=!(S.info.license==='없어요'||(S.info.license&&S.info.freq))};chk();
+ $$('.chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;S.info[k]=S.info[k]===v&&!['license','freq'].includes(k)?'':v;if(k==='license'&&v==='없어요')delete S.info.freq;$$(`.chip[data-k=${k}]`).forEach(x=>x.setAttribute('aria-pressed',S.info[k]===x.dataset.v));chk()});
+ $('#ok').onclick=()=>{S.track=S.info.license==='없어요'?'none':S.info.freq==='매주 해요'?'daily':'new';S.res={};S.pledge='';save();send('start',{});go('topics')}},
+ topics(){if(!S.track)return go('start');const T=TRACK[S.track],n=Object.keys(S.res).length;show(bar('주제 고르기','home')+`<div class="pad"><p style="font-weight:700">${T.n}</p><h2 style="font-size:30px;margin-bottom:4px">${T.d}</h2><p class="small">추천 순서예요. 궁금한 것부터 골라도 돼요.</p>
+ <p class="lab">먼저 추천하는 세 가지</p><div class="stack">${T.o.slice(0,3).map(card).join('')}</div><p class="lab">더 배우기</p><div class="stack">${T.o.slice(3).map(card).join('')}</div>
+ ${n?`<button class="btn" style="margin-top:28px" data-go="report">${n}개 배웠어요. 결과 보기</button>`:''}</div>`)},
+ report(){const ks=Object.keys(S.res);if(!ks.length)return go('topics');show(bar('내 학습 결과','topics')+`<div class="pad stack" style="gap:24px"><h2 style="font-size:30px">배우기 전과 후,<br>비교해 봐요</h2>
+ <div>${ks.map(k=>`<div class="score"><b>${M[k].t}</b><span class="pill ${S.res[k].pre?'y':''}">전 ${S.res[k].pre?'정답':'오답'}</span><span class="pill ${S.res[k].post?'y':''}">후 ${S.res[k].post?'정답':'오답'}</span></div>`).join('')}</div>
+ <p class="small">전과 후의 문제는 서로 다른 상황이에요. 점수보다, 무엇을 새로 알게 됐는지 돌아봐요.</p>
+ <div><p class="q">이번 주에 하나만 해 본다면?</p><div class="stack" style="gap:10px">${ks.slice(0,4).map(k=>M[k].check[0]).concat('체크리스트 휴대폰에 저장하기').map(p=>`<button class="opt" data-p="${p}" aria-pressed="${S.pledge===p}"><i></i><span>${p}</span></button>`).join('')}</div></div>
+ <button class="btn" id="fin" ${S.pledge?'':'disabled'}>마치기</button><button class="btn sub" data-go="topics">다른 주제 더 배우기</button></div>`);
+ $$('[data-p]').forEach(b=>b.onclick=()=>{S.pledge=b.dataset.p;save();$$('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#fin').disabled=false});
+ $('#fin').onclick=()=>{send('finish',{done:ks.join(','),pre:ks.filter(k=>S.res[k].pre).length,post:ks.filter(k=>S.res[k].post).length,total:ks.length,pledge:S.pledge});go('end')}},
+ end(){show(`<div class="hero"><h1>수고했어요</h1><p style="font-weight:700;margin-top:12px">내 약속: ${S.pledge||'안전하게 다니기'}</p></div><div class="pad stack"><p>필요한 순간에 다시 꺼내 볼 수 있게 체크리스트를 저장해 두세요.</p>${Object.keys(S.res).map(k=>`<button class="btn sub" data-img="${k}">${M[k].t} 저장</button>`).join('')}
+ <hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h2 style="font-size:26px">교통안전을 만드는 일,<br>관심 있나요?</h2><p>이 교육은 한국도로교통공단 교육본부가 만들었어요. 교육, 면허시험, 사고 분석 등 여러 분야에서 일하는 모습을 영상으로 만나 보세요.</p>${vid(CONFIG.RECRUIT_VIDEO,'미미미누와 함께하는 한국도로교통공단')}<a class="btn sub" style="text-decoration:none" href="https://www.koroad.or.kr" target="_blank" rel="noopener">공단 홈페이지에서 채용 보기</a><button class="btn" data-go="topics">주제 목록으로</button></div>`,'#C8F5E1')}
+};
+const card=k=>`<button class="mod ${S.res[k]?'done':''}" style="--g:${M[k].g}" data-learn="${k}">${icon(k)}<span><span class="han">${M[k].t}</span><span class="s" style="display:block">${M[k].s}</span></span></button>`;
+function go(v){V[v]()}
 
-// ── 학습 시작 ──
-function startLearn(num) {
-  currentLearn = num;
-  const m = MODULES[num];
-  if (!m) return;
+/* ═════════════ 학습 흐름: 판단하기 → 배우기 → 다시 판단하기 ═════════════ */
+function quiz(q,cb,reveal){const o=shuffle(q.opts.length);let sel=null;
+ const h=`<p class="q">${q.q}</p><div class="stack" style="gap:10px" id="os">${o.map(i=>`<button class="opt" data-i="${i}" aria-pressed="false"><i></i><span>${q.opts[i]}</span></button>`).join('')}</div><div id="fb" aria-live="polite"></div><button class="btn" id="nx" disabled style="margin-top:16px">${reveal?'정답 확인':'이렇게 할래요'}</button>`;
+ return{h,bind(){const nx=$('#nx');$$('#os .opt').forEach(b=>b.onclick=()=>{if(b.disabled)return;sel=+b.dataset.i;$$('#os .opt').forEach(x=>x.setAttribute('aria-pressed',x===b));nx.disabled=false});
+  nx.onclick=()=>{if(!reveal)return cb(sel===0);$$('#os .opt').forEach(x=>{x.disabled=true;const i=+x.dataset.i;if(i===0){x.classList.add('ok');$('span',x).insertAdjacentHTML('afterbegin','<b>정답</b>')}else if(i===sel){x.classList.add('no');$('span',x).insertAdjacentHTML('afterbegin','<b>내가 고른 답</b>')}});
+   $('#fb').innerHTML=`<div class="fb" style="margin-top:14px"><b>${sel===0?'맞았어요.':'다시 볼까요?'}</b> ${q.why}</div>`;nx.textContent='다음';nx.onclick=()=>cb(sel===0)}}}}
+function learn(k){const m=M[k];const hd=`<div class="hero" style="padding-top:22px"><div style="width:72px">${icon(k)}</div><h2 style="margin-top:10px">${m.t}</h2></div>`;
+ const q=quiz(m.pre,ok=>lesson(k,ok));show(bar('1 / 3 판단하기','topics')+hd+`<div class="pad"><p class="small" style="margin-bottom:14px">정답은 배운 다음에 알려 드려요.</p>${q.h}</div>`,m.g);q.bind()}
+function lesson(k,pre){const m=M[k];show(bar('2 / 3 배우기','topics')+`<div class="hero"><h2>${m.t}</h2></div><div class="pad stack" style="gap:28px;--g:${m.g}">
+ <div class="fb"><b>아까 문제의 답</b><br>${m.pre.opts[0]}<br><span class="small">${m.pre.why}</span></div>
+ <ol class="steps">${m.steps.map((s,i)=>`<li><span class="n han" aria-hidden="true">${i+1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join('')}</ol>
+ ${m.say?`<div><p class="q">이렇게 말하면 돼요</p><p class="say">${m.say}</p></div>`:''}
+ ${m.tool?`<section class="tool" id="tool"></section>`:''}${m.vid?vid(...m.vid):''}
+ <div><p class="q">저장용 체크리스트</p><ul class="check">${m.check.map(c=>`<li>${CHK}<span>${c}</span></li>`).join('')}</ul><button class="btn sub" style="margin-top:14px" data-img="${k}">이미지로 저장</button></div>
+ <div><p class="q">더 알아보기</p>${m.more.map(d=>`<details><summary>${d[0]}</summary><div class="in">${d[1]}</div></details>`).join('')}<p class="small" style="margin-top:12px">2026년 12월 기준의 일반적인 안내예요. 실제 사고의 책임과 처벌은 상황마다 달라요.</p></div>
+ <button class="btn" id="go3">새로운 상황에 써 보기</button></div>`,m.g);
+ if(m.tool)TOOL[m.tool]($('#tool'));
+ $('#go3').onclick=()=>{const q=quiz(m.post,ok=>{S.res[k]={pre,post:ok};save();send('module',{module:k,pre:+pre,post:+ok});go('topics')},true);show(bar('3 / 3 다시 판단하기','topics')+`<div class="hero"><h2>새로운 상황이에요</h2></div><div class="pad">${q.h}</div>`,m.g);q.bind()}}
 
-  document.getElementById('learn-title').textContent = m.title;
-  document.getElementById('learn-sub').textContent = m.sub;
+/* ═════════════ 직접 해 보기 ═════════════ */
+const pick=(el,a,f,cur=0)=>{const d=()=>{el.innerHTML=a.map((x,i)=>`<button class="chip" aria-pressed="${i===cur}">${x}</button>`).join('');$$('.chip',el).forEach((b,i)=>b.onclick=()=>{cur=i;d();$$('.chip',el)[i].focus();f(i)})};d();f(cur)};
+const TOOL={
+ turn(el){const C=[['앞 신호가 빨간불','멈춤','사람이 없어도 정지선 앞에서 완전히 멈춰요. 살핀 뒤 돌아가요.','r'],['앞 신호가 초록불','서행','천천히 돌되, 횡단보도에 건너거나 건너려는 사람이 있으면 멈춰요.','g'],['우회전 신호등이 빨간불','대기','초록 화살표가 켜질 때까지 기다려요. 멈췄다 가는 것도 안 돼요.','a'],['어린이보호구역, 신호등 없는 횡단보도','무조건 멈춤','건너는 사람이 없어도 횡단보도 앞에서 멈춰요.','n']];
+  el.innerHTML=`<div class="hd"><h3>상황을 눌러 보세요</h3></div><div class="bd"><div class="chips" id="c"></div></div><svg class="scene" viewBox="0 0 440 250" role="img" aria-label="교차로에서 우회전하려는 흰 차"><rect width="440" height="250" fill="#C8F5E1"/><path d="M0 50H440V150H0zM140 50H290V250H140z" fill="${I}"/><path d="M215 250V182" stroke="#FFE27A" stroke-width="3"/><path d="M0 100H140M290 100H440" stroke="#FFE27A" stroke-width="3"/><g fill="#fff"><path d="M148 156h11v18h-11zM168 156h11v18h-11zM188 156h11v18h-11zM208 156h11v18h-11zM228 156h11v18h-11zM248 156h11v18h-11zM268 156h11v18h-11z"/><path d="M298 56h22v9h-22zM298 73h22v9h-22zM298 90h22v9h-22zM298 107h22v9h-22zM298 124h22v9h-22zM298 141h22v7h-22z"/><path d="M219 180h68v5h-68z"/></g><rect x="236" y="194" width="34" height="50" rx="11" fill="#fff"/><path d="M240 212q13-7 26 0l-3 9h-20z" fill="#6FA9D6"/><g id="sig"></g><path id="ar" d="M253 176C253 140 262 126 288 125" fill="none" stroke="#FFE27A" stroke-width="5" stroke-dasharray="9 7"/></svg><div class="res" aria-live="polite" id="r"></div>`;
+  pick($('#c',el),C.map(x=>x[0]),i=>{const x=C[i],o='#4B5A78';$('#sig',el).innerHTML=x[3]==='n'?`<path d="M392 8l30 0 0 22-15 14-15-14z" fill="#FFE27A" stroke="${I}" stroke-width="3"/><text x="407" y="25" text-anchor="middle" font-size="10" font-weight="900" fill="${I}">어린이</text>`:`<rect x="336" y="10" width="92" height="32" rx="16" fill="#0E1830"/><circle cx="352" cy="26" r="10" fill="${x[3]==='g'?o:'#F0525B'}"/><circle cx="382" cy="26" r="10" fill="${o}"/><circle cx="412" cy="26" r="10" fill="${x[3]==='g'?'#4AD295':o}"/>${x[3]==='a'?`<path d="M407 26h9m-4-4l4 4-4 4" stroke="#0E1830" stroke-width="2.5" fill="none"/>`:''}`;$('#ar',el).style.display=x[3]==='g'?'':'none';$('#r',el).innerHTML=`<p class="han">${x[1]}</p><p>${x[2]}</p>`})},
+ mirror(el){const C=[['작게, 그대로 보인다','들어가도 돼요','거리가 있고 속도도 비슷해요. 고개를 돌려 사각지대를 확인한 뒤 들어가요.',.55],['점점 커진다','먼저 보내요','나보다 빨리 다가오고 있어요. 지나간 뒤 생기는 간격을 노려요.',1.25],['아무도 안 보인다','고개를 돌려요','거울에 안 보이는 곳에 차가 있을 수 있어요. 어깨 너머로 직접 확인해요.',0]];
+  el.innerHTML=`<div class="hd"><h3>거울 속 뒤차, 어떻게 보이나요?</h3></div><div class="bd"><div class="chips" id="c"></div></div><svg class="scene" viewBox="0 0 440 210" role="img" aria-label="왼쪽 사이드미러에 비친 뒤차"><rect width="440" height="210" fill="#EFE6FF"/><path d="M60 30H350Q392 30 384 76L372 150Q366 182 330 182H96Q58 182 54 148L44 70Q40 30 60 30Z" fill="${I}"/><clipPath id="mc"><path d="M70 46H340Q372 46 367 78L357 144Q353 166 326 166H100Q74 166 70 142L62 76Q60 46 70 46Z"/></clipPath><g clip-path="url(#mc)"><rect x="40" y="30" width="360" height="70" fill="#BFE3FF"/><rect x="40" y="92" width="360" height="90" fill="#6B7894"/><path d="M215 92L150 182M225 92L300 182" stroke="#fff" stroke-width="4" stroke-dasharray="14 9"/><g id="car"></g></g></svg><div class="res" aria-live="polite" id="r"></div>`;
+  pick($('#c',el),C.map(x=>x[0]),i=>{const x=C[i];$('#car',el).innerHTML=x[3]?`<g transform="translate(222 ${100+x[3]*22}) scale(${x[3]})"><path d="M-26 -14Q-20-38 0-38T26-14Z" fill="#F0525B"/><path d="M-19-14Q-14-30 0-30T19-14Z" fill="#BFE3FF"/><rect x="-36" y="-16" width="72" height="34" rx="10" fill="#F0525B"/><rect x="-30" y="-8" width="16" height="10" rx="4" fill="#FFE27A"/><rect x="14" y="-8" width="16" height="10" rx="4" fill="#FFE27A"/><rect x="-32" y="14" width="14" height="12" rx="4" fill="#0E1830"/><rect x="18" y="14" width="14" height="12" rx="4" fill="#0E1830"/></g>`:'';$('#r',el).innerHTML=`<p class="han">${x[1]}</p><p>${x[2]}</p>`})},
+ rain(el){const L=[50,60,80,100,110],R=[['비로 젖은 길, 눈 2cm 미만',.8],['폭우·폭설·안개로 100m 앞이 안 보임, 빙판, 눈 2cm 이상',.5]];let a=3,b=0;
+  el.innerHTML=`<div class="hd"><h3>오늘 날씨의 제한속도는?</h3></div><div class="bd stack"><b>표지판 제한속도(km/h)</b><div class="chips" id="c"></div><b>날씨와 길 상태</b><div class="chips" id="d"></div></div><div class="res" aria-live="polite" id="r" style="display:flex;gap:18px;align-items:center"></div>`;
+  const u=()=>{const v=Math.round(L[a]*R[b][1]);$('#r',el).innerHTML=`<svg viewBox="0 0 100 100" width="96" height="96" style="flex:none" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="40" fill="none" stroke="#C9303A" stroke-width="11"/><text x="50" y="61" text-anchor="middle" font-size="31" font-weight="900" fill="${I}">${v}</text></svg><div><p class="han">최고 ${v}km/h</p><p>${L[a]}km/h에서 ${Math.round((1-R[b][1])*100)}%를 줄인 속도예요. 전광판에 다른 속도가 표시되면 전광판을 따라요.</p></div>`};
+  pick($('#c',el),L,i=>{a=i;u()},3);pick($('#d',el),R.map(x=>x[0]),i=>{b=i;u()})},
+ view(el){const C=[['걷는 사람','차가 멈춘 걸 보고 건너요','밝은 옷을 입고, 길을 건널 때는 이어폰을 빼요. 운전자와 눈이 마주쳤는지 확인해요.'],['킥보드·오토바이','보행자보다 느리게','보도로 달리지 않고, 골목과 횡단보도 앞에서는 언제든 멈출 수 있는 속도로 가요.'],['운전자','작은 바퀴를 먼저 찾아요','차 사이와 골목에서 킥보드, 자전거가 나올 수 있어요. 차 문을 열 때도 뒤를 확인해요.']];
+  el.innerHTML=`<div class="hd"><h3>같은 길, 다른 시점</h3></div><div class="bd"><div class="chips" id="c"></div></div><div class="res" aria-live="polite" id="r"></div>`;
+  pick($('#c',el),C.map(x=>x[0]),i=>$('#r',el).innerHTML=`<p class="han">${C[i][1]}</p><p>${C[i][2]}</p>`)}
+};
 
-  const pts = m.points.map(p => `<li>${p}</li>`).join('');
-  const videoId = m.videoUrl ? m.videoUrl.match(/embed\/([^?]+)/)?.[1] : null;
-  const videoHtml = videoId
-    ? `<div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/${videoId}"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen></iframe>
-      </div>`
-    : `<div class="video-wrap" style="background:#1A2535;"><div class="video-placeholder"><span style="font-size:2.5rem;">🎬</span><span>영상 준비 중입니다</span></div></div>`;
-
-  const lawHtml = m.law ? `<div class="lc-law"><div class="lc-law-label">⚖️ 법령 근거</div>${m.law.replace(/\n/g,'<br>')}</div>` : '';
-  const caseHtml = m.caseNote ? `<div class="lc-case"><div class="lc-case-label">📌 실제 사례</div>${m.caseNote}</div>` : '';
-
-  document.getElementById('learn-body').innerHTML = `
-    ${videoHtml}
-    <div class="learn-card">
-      <div class="lc-header" style="background:linear-gradient(135deg,${m.color},${m.color}CC);">
-        <div class="lc-icon">${m.icon}</div>
-        <div class="lc-title">${m.sub}</div>
-      </div>
-      <div class="lc-body">
-        <div class="lc-key">${m.key}</div>
-        ${lawHtml}
-        <ul class="bullet-list">${pts}</ul>
-        ${caseHtml}
-      </div>
-    </div>
-    <button class="next-btn" onclick="goRecruit()">다음 — KoROAD 채용 정보 →</button>
-  `;
-
-  showScreen('sc-learn');
-}
+/* ═════════════ 체크리스트 이미지: 카카오톡 등 앱 안 브라우저에서도 길게 눌러 저장 ═════════════ */
+const plain=t=>t.replace(/&nbsp;/g,' ');
+async function image(k){const m=M[k];try{await document.fonts.load("60px 'Black Han Sans'",plain(m.t));await document.fonts.load("700 38px 'Noto Sans KR'",m.check.join(''))}catch(e){}
+ const w=1080,wrap=(c,t,mw)=>{const o=[];let l='';for(const x of t.split(' ')){const n=l?l+' '+x:x;if(c.measureText(n).width>mw&&l){o.push(l);l=x}else l=n}o.push(l);return o};
+ const cv=document.createElement('canvas');let c=cv.getContext('2d');const F="40px 'Noto Sans KR','Apple SD Gothic Neo',sans-serif",B="84px 'Black Han Sans','Noto Sans KR',sans-serif";
+ c.font=B;const T=wrap(c,plain(m.t),930);c.font='700 '+F;const R=m.check.map(x=>wrap(c,x,830));
+ const h=170+T.length*102+R.reduce((s,r)=>s+r.length*56+40,0)+130;cv.width=w;cv.height=h;c=cv.getContext('2d');c.fillStyle=m.g;c.fillRect(0,0,w,h);c.fillStyle=I;c.font=B;let y=150;T.forEach(t=>{c.fillText(t,72,y);y+=102});y+=20;c.strokeStyle=I;
+ R.forEach(r=>{c.lineWidth=5;c.strokeRect(74,y-34,42,42);c.font='700 '+F;r.forEach((t,i)=>c.fillText(t,146,y+i*56));y+=r.length*56+40});c.font="500 30px 'Noto Sans KR',sans-serif";c.fillText(CONFIG.PARTNERS+' · 2026년 12월 기준',72,h-56);
+ const u=cv.toDataURL('image/png');ov.innerHTML=`<div class="box"><p style="font-weight:700">이미지를 길게 눌러 저장하세요.</p><img src="${u}" alt="${m.t} 체크리스트: ${m.check.join(', ')}"><a class="btn sub" style="text-decoration:none" href="${u}" download="체크리스트_${k}.png">파일로 내려받기</a><button class="btn sub" id="cl">닫기</button></div>`;ov.classList.add('on');const last=document.activeElement;const x=()=>{ov.classList.remove('on');ov.innerHTML='';last&&last.focus&&last.focus()};$('#cl',ov).onclick=x;ov.onclick=e=>{if(e.target===ov)x()};ov.onkeydown=e=>{if(e.key==='Escape')x()};$('#cl',ov).focus()}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-learn],[data-vid],[data-img]');if(!b)return;const d=b.dataset;if(d.go)go(d.go);else if(d.learn)learn(d.learn);else if(d.img)image(d.img);else if(d.vid){const n=document.createElement('div');n.className='vid';n.innerHTML=`<iframe src="https://www.youtube.com/embed/${d.vid}?autoplay=1&playsinline=1&rel=0" title="교육 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;b.replaceWith(n)}});
+go('home');
 </script>
 </body>
 </html>
